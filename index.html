@@ -1,0 +1,730 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="研究を手がかりに、資産・制度・幸福の関係を探索する再現可能な仮想社会。"><title>豊かさと幸福の実験室</title><style>*{box-sizing:border-box}html,body{margin:0;padding:0}body{color:var(--foreground,#192637);font-family:var(--font-sans,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif);font-size:14px;line-height:1.65}.app{max-width:1260px;margin:auto}button,input,select{font:inherit}button,select,input[type=number],input[type=search]{color:inherit;background:var(--card,#f5f7fa);border:1px solid var(--border,#d8e0e7);border-radius:8px}button{padding:8px 12px;cursor:pointer}button:hover{background:var(--secondary,#e9eef4)}button:disabled{cursor:wait;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--ring,#355fb5);outline-offset:3px}a{color:var(--primary,#355fb5);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,38px);font-weight:650;letter-spacing:-.035em;line-height:1.4}h2{font-size:19px;font-weight:650}h3{font-size:15px;font-weight:650}header{padding:20px 0 16px}.intro{max-width:760px;color:var(--muted-foreground,#627382);margin-top:9px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:12px}.mark{display:flex;gap:8px;align-items:center;font-weight:600}.mark svg{width:26px;height:26px}.quiet,.hint{color:var(--muted-foreground,#627382)}.hint{font-size:12px}.pill{padding:3px 9px;background:var(--secondary,#e9eef4);border-radius:99px;font-size:11px;white-space:nowrap}.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--border,#d8e0e7);margin:8px 0 18px;padding-bottom:8px}.tabs button{background:transparent;border:0;border-radius:6px;padding:8px 13px}.tabs button[aria-selected=true]{background:var(--primary,#355fb5);color:var(--primary-foreground,#fff)}.panel[hidden]{display:none}.notice{border-left:3px solid var(--chart-3,#c79a47);padding:4px 12px;font-size:12px;color:var(--muted-foreground,#627382);margin:12px 0 20px}.box{background:var(--card,#f5f7fa);border:1px solid var(--border,#d8e0e7);border-radius:var(--radius,12px);padding:16px}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}.section-head p{margin-top:3px}.control-top,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.control-top{justify-content:space-between}.control-top select{max-width:100%;padding:7px 9px}.primary{background:var(--primary,#355fb5);color:var(--primary-foreground,#fff);border-color:transparent}.primary:hover{background:var(--primary,#355fb5);filter:brightness(1.1)}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;margin-top:17px}.control label{display:flex;justify-content:space-between;gap:8px;font-size:12px}.control output{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}.control input[type=range]{width:100%;accent-color:var(--primary,#355fb5);margin:7px 0}.control small{display:block;color:var(--muted-foreground,#627382);font-size:10px;line-height:1.5}.control.off{opacity:.4}.control.off input{pointer-events:none}details{margin-top:14px}summary{cursor:pointer;font-size:13px;font-weight:600}.settings-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:12px}input[type=number]{width:84px;padding:5px 8px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px 0}.kpi{border-left:2px solid var(--border,#d8e0e7);padding-left:13px}.kpi .label{font-size:11px;color:var(--muted-foreground,#627382)}.kpi strong{font-size:27px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.kpi .delta{font-size:11px;display:block}.simulation-grid{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px}.people{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:5px;padding:9px 0 15px}.person{border:0;background:transparent!important;padding:0;min-width:0;height:29px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;border-radius:6px}.person .head{width:7px;height:7px;background:currentColor;border-radius:50%;opacity:.9}.person .body{width:12px;height:14px;background:currentColor;border-radius:6px 6px 3px 3px;opacity:.75}.person .asset{position:absolute;bottom:0;height:2px;left:10%;width:var(--wealth,30%);background:currentColor;opacity:.55}.person.selected{outline:2px solid var(--foreground,#192637);outline-offset:2px;background:var(--secondary,#e9eef4)!important}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted-foreground,#627382)}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}.timeline{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:14px}.timeline input{width:100%;accent-color:var(--primary,#355fb5)}.timeline output{font-size:12px;font-variant-numeric:tabular-nums}.person-card h3{font-size:16px}.person-card .person-number{font-size:12px;color:var(--muted-foreground,#627382);margin-bottom:7px}.person-card dl{display:grid;grid-template-columns:1fr auto;font-size:12px;gap:7px;margin:16px 0}.person-card dt{color:var(--muted-foreground,#627382)}.person-card dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}.minirow{display:flex;justify-content:space-between;font-size:11px;margin-top:7px}.bar-track{height:5px;background:var(--secondary,#e4ebf1);border-radius:6px;margin-top:4px;overflow:hidden}.bar-fill{height:100%;background:var(--chart-1,#355fb5);border-radius:6px}.charts{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}.chart-wrap{min-width:0}.chart{width:100%;height:200px;display:block;overflow:visible}.chart text{font-family:inherit;fill:var(--muted-foreground,#627382);font-size:11px}.chart .grid{stroke:var(--border,#d8e0e7);stroke-width:1}.chart text.axis-title{font-size:10px}.chart-note{font-size:11px;color:var(--muted-foreground,#627382);margin-top:7px}.ledger{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;border-top:1px solid var(--border,#d8e0e7);margin-top:16px;padding-top:12px}.tab-intro{margin-bottom:20px}.tab-intro p{margin-top:5px;max-width:780px}.table-scroll{overflow:auto;margin-top:18px}table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}th{color:var(--muted-foreground,#627382);font-weight:500;border-bottom:1px solid var(--border,#d8e0e7);padding:9px}td{padding:12px 9px;border-bottom:1px solid var(--border,#d8e0e7);font-variant-numeric:tabular-nums}th:not(:first-child),td:not(:first-child){text-align:right;white-space:nowrap}td small{display:block;color:var(--muted-foreground,#627382)}.progress{font-size:12px;color:var(--muted-foreground,#627382);margin:12px 0;min-height:20px}.compare-chart{height:250px}.person-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.person-picker{padding:8px;max-width:100%;margin:12px 0}.weights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.equation{padding:16px;background:var(--secondary,#e9eef4);border-radius:8px;font-size:13px;margin:16px 0;line-height:1.9}.evidence-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.evidence-toolbar input{flex:1;min-width:180px;padding:8px 12px}.evidence-toolbar select{padding:8px;max-width:100%}.source-list{display:grid;gap:12px}.source{border-left:3px solid var(--chart-1,#355fb5);padding:12px 16px;background:var(--card,#f5f7fa);border-radius:0 8px 8px 0}.source .source-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted-foreground,#627382);margin-bottom:6px}.source h3{font-size:14px}.source p{font-size:12px;margin-top:8px;max-width:900px}.source .limitation{color:var(--muted-foreground,#627382)}.source .application{font-size:11px;border-top:1px solid var(--border,#d8e0e7);padding-top:8px}.empty{padding:30px;text-align:center;color:var(--muted-foreground,#627382)}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.method-grid p,.method-grid li{font-size:12px}.method-grid ul{padding-left:18px;margin-bottom:0}.statusline{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border,#d8e0e7);margin-top:22px;padding:14px 0;font-size:11px;color:var(--muted-foreground,#627382)}.signed{font-variant-numeric:tabular-nums}.linkbutton{font-size:11px;border:0;background:transparent;padding:3px;text-decoration:underline;color:var(--primary,#355fb5)}.result-note{font-size:12px;margin-top:14px}.wide-chart{height:260px}.split-row{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}@media(min-width:1050px){.experiment-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}.controls{grid-template-columns:1fr}.control-top{display:block}.control-top .actions{margin-top:12px}.settings-row{gap:12px}.experiment-layout>.box{align-self:start}.kpis{padding-top:0}.people{gap:7px}.person{height:33px}}@media(max-width:620px){.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.simulation-grid{grid-template-columns:1fr}.people{grid-template-columns:repeat(15,minmax(0,1fr));gap:5px}.person-card dl{grid-template-columns:1fr auto 1fr auto;gap:9px}.person-card .components{display:none}.charts,.person-layout,.method-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr);row-gap:17px}.weights{grid-template-columns:1fr 1fr}.tabs{gap:0}.tabs button{font-size:12px;padding:8px}.topline .quiet{display:none}.chart{height:185px}.control-top{align-items:flex-start}.statusline{flex-wrap:wrap}.section-head{gap:8px}.person{height:28px}h1{font-size:27px}.person-card dl{font-size:11px}.wide-chart{height:230px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.formula-detail{font-size:12px;overflow-wrap:anywhere}.formula-detail p{margin-top:12px}
+</style></head><body><main class="app">
+<header><div class="topline"><span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="8" r="3" fill="var(--chart-1,#355fb5)"/><circle cx="21" cy="8" r="3" fill="var(--chart-2,#4b8e88)"/><path d="M2 22v-6a5 5 0 0 1 10 0v6M16 22v-6a5 5 0 0 1 10 0v6" fill="none" stroke="currentColor" stroke-width="2"/></svg>豊かさと幸福の実験室</span><span class="quiet">文献確認 2026.10.30 / model 1.0</span></div><h1>豊かさは、誰の幸せになる？</h1><p class="intro">180人の小さな社会で、お金の巡り方と暮らしのルールを変える。社会の平均と、ひとりの人生を同時に見る。</p></header>
+<nav class="tabs" role="tablist" aria-label="実験室の画面"><button role="tab" aria-selected="true" aria-controls="lab" id="tab-lab" data-tab="lab">社会を動かす</button><button role="tab" aria-selected="false" aria-controls="compare" id="tab-compare" data-tab="compare">政策を比べる</button><button role="tab" aria-selected="false" aria-controls="individual" id="tab-individual" data-tab="individual">ひとりを追う</button><button role="tab" aria-selected="false" aria-controls="assumptions" id="tab-assumptions" data-tab="assumptions">仮定を揺らす</button><button role="tab" aria-selected="false" aria-controls="research" id="tab-research" data-tab="research">研究を読む</button></nav>
+<div class="notice">ここは仮説を試す実験室です。実在の国を予測するモデルではありません。幸福の点数・期間・政策効果は仮定を含みます。<button class="linkbutton" data-goto="assumptions">計算の前提を見る</button></div>
+<section id="lab" class="panel" role="tabpanel" aria-labelledby="tab-lab"><div class="experiment-layout"><aside class="box"><div class="control-top"><div><h2>社会のルール</h2><p class="hint">変更すると同じ初期状態から再計算</p></div><div class="actions"><label class="hint" for="mode">世界</label><select id="mode"><option value="society">生産と暮らしを含む</option><option value="exchange">取引だけの世界</option></select></div></div><div class="actions hidden" id="exchange-presets" style="margin-top:12px"><button id="fair-experiment">公平な取引だけ</button><button id="redistributed-experiment">再分配1%を加える</button></div><div class="controls" id="main-controls"></div><details><summary>経済・生活の条件を細かく変える</summary><div class="controls" id="extra-controls"></div></details><div class="settings-row"><label>乱数の種 <input id="seed" aria-label="乱数の種" type="number" value="42" min="1" max="999999"></label><label>期間 <select id="steps" aria-label="シミュレーション期間"><option value="60">60期</option><option value="120" selected>120期</option><option value="300">300期</option></select></label></div><div class="actions" style="margin-top:14px"><button id="reset">初期設定に戻す</button><button id="export">実験を保存</button><button id="import">設定を読み込む</button><input id="import-file" type="file" accept="application/json,.json" hidden></div><p class="hint" id="mode-note" style="margin-top:10px"></p></aside><div><div class="kpis" id="kpis"></div><div class="simulation-grid"><div class="box"><div class="section-head"><div><h2>この社会の180人</h2><p class="hint">ひとりを選ぶと、その人の暮らしが見えます</p></div><span class="pill" id="period-badge">120期</span></div><div class="people" id="people" aria-label="仮想社会の住民"></div><div class="legend"><span><i class="dot" style="background:var(--chart-4,#d08472)"></i>4未満</span><span><i class="dot" style="background:var(--chart-3,#c79a47)"></i>4〜6未満</span><span><i class="dot" style="background:var(--chart-2,#4b8e88)"></i>6以上</span><span>足元の線：資産の対数比</span></div><div class="timeline"><button id="play" aria-label="時間を再生">▶ 再生</button><input id="timeline" type="range" min="0" max="120" value="120" aria-label="表示する期"><output id="time-label">120 / 120期</output></div></div><aside class="box person-card" id="person-card" aria-live="polite"></aside></div><div class="charts"><div class="box chart-wrap"><h3>平均の向こう側を見る</h3><div id="happiness-chart"></div><div class="legend"><span><i class="dot" style="background:var(--chart-1,#355fb5)"></i>社会の平均</span><span><i class="dot" style="background:var(--chart-4,#d08472)"></i>所得下位20%の平均</span></div><p class="chart-note">幸福指標 0–10。下位層は各期の順位。0期だけ資産を代用し、1期以降は消費で評価。</p></div><div class="box chart-wrap"><h3>資産は誰に集まる？</h3><div id="lorenz-chart"></div><p class="chart-note">人口の累積比 → 資産の累積比。対角線は全員同額。</p></div></div><div class="ledger" id="ledger"></div></div></div></section>
+<section id="compare" class="panel" role="tabpanel" aria-labelledby="tab-compare" hidden><div class="tab-intro"><h2>同じ人たちに、違うルールを。</h2><p class="quiet">現在の設定を出発点に、政策だけを変えます。12通りの乱数を各案で共有して、偶然による差も表示します。</p></div><div class="actions"><button class="primary" id="compare-run">5つの政策を12回ずつ比較する</button><label class="hint">表示する指標 <select id="compare-metric"><option value="meanLife">幸福の平均</option><option value="lower20Life">所得下位20%の幸福</option><option value="minLife">最も低い幸福</option><option value="gini">資産のジニ係数</option><option value="output">生産量</option></select></label></div><p class="progress" id="compare-status" aria-live="polite">実行すると、現在の設定と同じ期間で比較します。</p><div class="box"><div id="comparison-chart"><div class="empty">比較する政策と結果がここに並びます。</div></div><p class="hint">横線は12回の最小〜最大。統計的な信頼区間でも、現実の予測区間でもありません。</p></div><div id="comparison-table" class="table-scroll"></div><p class="result-note" id="comparison-note"></p></section>
+<section id="individual" class="panel" role="tabpanel" aria-labelledby="tab-individual" hidden><div class="tab-intro"><h2>社会が豊かになると、この人はどうなる？</h2><p class="quiet">同じIDの人を最初から最後まで追います。性格や能力は固定し、運と制度の違いを見ます。</p></div><label for="person-select">追跡する人 </label><select id="person-select" class="person-picker"></select><div class="person-layout"><div class="box"><h3>資産と手取りの履歴</h3><div id="individual-money"></div><p class="hint">単位は仮想資源。円・ドルには換算していません。</p></div><div class="box"><h3>人生評価と日々の気分</h3><div id="individual-happiness"></div><p class="hint">別々の仮想指標です。実際のアンケート得点ではありません。</p></div></div><div id="individual-detail" class="box" style="margin-top:16px"></div></section>
+<section id="assumptions" class="panel" role="tabpanel" aria-labelledby="tab-assumptions" hidden><div class="tab-intro"><h2>「幸せ」の定義から、変えてみる。</h2><p class="quiet">研究だけで、人生の何を大切にすべきかは決まりません。重みは合計100%に正規化され、全員に同じ基準が適用されます。</p></div><div class="box"><h3>人生評価に使う重み</h3><div class="weights" id="weight-controls"></div><p class="hint" id="weight-note"></p><div class="actions" style="margin-top:14px"><button id="weight-default">バランス</button><button id="weight-freedom">自由時間を重視</button><button id="weight-security">生活保障を重視</button></div></div><div class="equation">人生評価 = 10 ×（物質的な充足 × 重み + 安心 × 重み + 自由時間 × 重み + つながり × 重み + 相対比較の項 − 慣れの項）<br>各項を0〜1に写像し、最終値を0〜10に収めます。係数はこの実験室の仮定で、論文から推定した値ではありません。</div><details class="box"><summary>係数と計算順をすべて確認する</summary><div class="formula-detail"><p>clip(x) = min(1, max(0, x))。生活の基準資源 = 4、初期平均資産 = 100。</p><p>実効消費 = 家計消費 + 0.8 × 1人分の公共支出。物質 = clip(log(1 + 実効消費 / 4) / log(4))。安心 = clip(1 − exp(−(資産 + 6 × 公共支出) / 24))。</p><p>時間 = clip((56 − 週労働時間) / 40)。つながり = clip(設定 + 個人差 ±0.1 + 0.15 × (時間 − 0.4))。</p><p>比較項 = 比較設定 × 0.15 × 0.5 × tanh(log((手取り + 0.01) / (手取り中央値 + 0.01)) / 2)。慣れ項 = −慣れ設定 × 0.10 × clip(log(max(消費基準 / 4, 1)) / log(4))。消費基準は初期4、毎期90%を維持して新しい実効消費を10%反映。</p><p>日々の気分 = 10 × clip(0.15物質 + 0.15安心 + 0.30時間 + 0.40つながり + 0.4比較項 + 0.5慣れ項)。この重みは固定です。上のスライダーは人生評価の重みだけを変更します。</p><p>生産 = 6 × (週労働時間 / 40) × 生産能力合計 × (1 + 成長率)<sup>期−1</sup> × (1 − 所得税率)<sup>生産反応</sup>。生産を労働と資本に分配 → 所得と期首資産に課税 → 給付と公共サービス → 家計消費 → 取引。</p><p>家計消費 = min(利用可能資源, 4 + 0.25 × max(手取り − 4, 0))。資産の勝率優位 = 0.5 + 有利さ × (A資産 − B資産) / (A資産 + B資産) / 2。</p><p>取引モードと0期：実効消費を資産 / 25で代用。比較には資産を使い、慣れは0。取引モードでは時間とつながりの基準を0.5に固定。0期の所得下位層は全員同額のためID順になります。</p><p>研究との対応：W01–W04は交換の仕組み、H01–H03は人生評価と感情の区別、H06–H08は資産・比較・つながりの考え方、P01–P07は給付と労働時間の検討材料。これらの研究で上記の式全体が検証されたわけではありません。</p></div></details><div class="section-head"><div><h3>前提を変えると、結果はどれくらい動く？</h3><p class="hint">現在の設定の周囲で1項目ずつ変更。同じ乱数で比較します。</p></div><button id="sensitivity-run">感度分析を実行</button></div><p class="progress" id="sensitivity-status" aria-live="polite"></p><div id="sensitivity-chart" class="box"><div class="empty">相対比較・慣れ・生産の反応など、結論を動かす仮定を調べます。</div></div><div class="method-grid"><div class="box"><h3>取引だけの世界</h3><p>掛け金は少ない側の資産 × リスク率。公平なコイン、または資産による勝率差で移転。1期に人口の3倍の取引を行い、最後に資産税を全員へ均等に戻します。</p><p>生産・消費がなく、総資産は保存されます。動画と同じモデル系統ですが、人数・取引頻度は異なります。</p></div><div class="box"><h3>生産と暮らしを含む世界</h3><p>生産を労働所得と資本所得に分け、税収を均等給付と公共サービスに配分。生活費を消費して残りを資産へ。取引はその後に行います。</p><p>全体の資産変化 = 生産 − 家計消費 − 公共支出。借金・価格・企業・環境・人口変動は扱いません。</p></div><div class="box"><h3>幸福研究との接続</h3><p>所得と資産は別の変数です。消費の充足と資産による安心を分け、相対比較・慣れ・時間・つながりを明示します。所得格差そのものを直接「不幸の原因」と決めつけません。</p><p>労働時間を減らすと生産も減る設定です。生産性の改善による相殺は自動では入りません。</p></div><div class="box"><h3>この画面で分からないこと</h3><p>最善の経済体制や、日本で必要な税率は決められません。国別実測データへの較正や因果推定をしていません。</p><p>平均・所得下位層・最小値を併記します。「全体の幸福」をどう集約するかは価値判断です。固定人口なので合計と平均の順位は同じです。</p></div></div></section>
+<section id="research" class="panel" role="tabpanel" aria-labelledby="tab-research" hidden><div class="tab-intro"><h2>どこまで分かっていて、どこからが仮定か。</h2><p class="quiet">原論文・実験報告を中心に、結果が一致しない研究も収録。関連研究の選択的レビューで、網羅的な系統レビューではありません。</p></div><div class="box"><h3>出発点の動画</h3><p style="margin-top:6px;font-size:13px"><a href="https://www.youtube.com/watch?v=wegmLo65RLg" target="_blank" rel="noopener noreferrer">データで語る棒人間「資産格差のシミュレーション」</a>（2026年9月27日）</p><p class="hint">日本語自動字幕と概要欄を確認。100人・掛け金20%・再分配1%の実験を紹介。労働・生産・消費がないモデルであることを動画自身も明記しています。</p></div><div class="evidence-toolbar"><input id="source-search" type="search" placeholder="所得、時間、給付、著者名で探す" aria-label="研究を検索"><select id="source-filter" aria-label="研究の種類"><option value="all">すべての研究</option><option value="wealth">資産分布・モデル</option><option value="wellbeing">個人の幸福</option><option value="policy">制度・介入</option></select></div><p class="hint" id="source-count" style="margin-bottom:12px"></p><div id="source-list" class="source-list"></div></section>
+<footer class="statusline"><span id="global-status" role="status">計算を準備しています</span><span>仮想の180人 / 通信なしで計算 / JSONで持ち出せます</span></footer>
+</main><script>/* Happiness Lab: a transparent conditional model, NOT a calibrated forecast.
+ * One step is an abstract model period, not a year/month. Wealth, income and
+ * production use arbitrary resource units. Welfare coefficients are assumptions.
+ *
+ * Exchange: 3N paired trades, stake=risk*min(w_i,w_j), symmetric fair draw plus
+ * optional wealth advantage. Then a flat stock levy, fully shared equally.
+ * Society: production is 6*(hours/40)*sum(skill)*(1+growth)^(t-1)
+ *          *(1-incomeTax)^elasticity (the last factor is a speculative assumption).
+ * Output is divided into skill-weighted labor and wealth-weighted capital income.
+ * Income and pre-income wealth taxes fund equal cash + consumed public services.
+ * Consumption is min(available, 4 + .25*max(disposableIncome-4,0)); no debt.
+ * Wealth then trades. Every period: Δ wealth = output - consumption - public spending.
+ * Public goods substitute for household resources with assumed efficiency .8.
+ * Happiness is a constructed 0..10 proxy, not an estimated survey response.
+ * Life uses normalized user weights and small relative-position/adaptation terms.
+ * Affect uses fixed assumed weights (.15,.15,.30,.40), separately reported.
+ *
+ * All scenarios use identical agent traits and identical draws for a fixed seed/N;
+ * policies never change draw counts. No random shocks are inferred from studies.
+ */
+(function (root) {
+  'use strict';
+  const DEFAULT_WEIGHTS = Object.freeze({ material: .35, security: .20, leisure: .20, social: .25 });
+  const DEFAULTS = Object.freeze({
+    mode: 'society', seed: 42, n: 180, steps: 120,
+    initialInequality: .6, risk: .12, advantage: 0,
+    wealthTax: .01, incomeTax: .20, publicShare: .35,
+    hours: 40, productivityGrowth: .002, capitalShare: .25,
+    connections: .5, adaptation: .3, comparison: .4, elasticity: .25
+  });
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const finite = (v, fallback) => Number.isFinite(Number(v)) ? Number(v) : fallback;
+  function normalizeParams(input = {}) {
+    input = input && typeof input === 'object' ? input : {};
+    const p = { ...DEFAULTS };
+    const ranges = {
+      initialInequality: [0, 2], risk: [0, .8], advantage: [0, .5],
+      wealthTax: [0, 1], incomeTax: [0, .95], publicShare: [0, 1],
+      hours: [0, 70], productivityGrowth: [-.01, .03], capitalShare: [0, 1],
+      connections: [0, 1], adaptation: [0, 1], comparison: [0, 1], elasticity: [0, 2]
+    };
+    for (const [key, range] of Object.entries(ranges)) p[key] = clamp(finite(input[key], p[key]), ...range);
+    p.mode = input.mode === 'exchange' ? 'exchange' : 'society';
+    p.seed = Math.trunc(finite(input.seed, DEFAULTS.seed)) >>> 0;
+    p.n = Math.round(clamp(finite(input.n, DEFAULTS.n), 10, 1000));
+    p.steps = Math.round(clamp(finite(input.steps, DEFAULTS.steps), 0, 300));
+    p.weights = {};
+    let sum = 0;
+    for (const key of Object.keys(DEFAULT_WEIGHTS)) {
+      p.weights[key] = clamp(finite(input.weights?.[key], DEFAULT_WEIGHTS[key]), 0, 100);
+      sum += p.weights[key];
+    }
+    if (sum <= 0) p.weights = { ...DEFAULT_WEIGHTS };
+    else for (const key of Object.keys(p.weights)) p.weights[key] /= sum;
+    return p;
+  }
+  function rng(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s += 0x6D2B79F5;
+      let t = Math.imul(s ^ s >>> 15, 1 | s);
+      t ^= t + Math.imul(t ^ t >>> 7, 61 | t);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function normal(random) {
+    return Math.sqrt(-2 * Math.log(Math.max(1e-12, random()))) * Math.cos(2 * Math.PI * random());
+  }
+  function gini(values) {
+    const sorted = Array.from(values, v => Math.max(0, finite(v, 0))).sort((a, b) => a - b);
+    let total = 0, weighted = 0;
+    sorted.forEach((v, i) => { total += v; weighted += (i + 1) * v; });
+    if (!sorted.length || total === 0) return 0;
+    return clamp(2 * weighted / (sorted.length * total) - (sorted.length + 1) / sorted.length);
+  }
+  function median(values) {
+    if (!values.length) return 0;
+    const a = [...values].sort((x, y) => x - y), mid = a.length >> 1;
+    return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2;
+  }
+  function summarize(agents, flows = {}, mode = 'society') {
+    const n = agents.length;
+    if (!n) throw new RangeError('summarize requires at least one agent');
+    const stocks = agents.map(a => a.wealth).sort((a, b) => a - b);
+    const totalWealth = stocks.reduce((a, b) => a + b, 0);
+    const incomes = agents.map(a => mode === 'exchange' ? a.wealth : a.income);
+    const med = median(incomes);
+    const lifeSorted = agents.map(a => a.life).sort((a, b) => a - b);
+    const bottomCount = Math.max(1, Math.ceil(n * .2));
+    const topCount = Math.max(1, Math.ceil(n * .1));
+    const sum = key => agents.reduce((s, a) => s + a[key], 0);
+    const m = {
+      meanLife: sum('life') / n,
+      meanAffect: sum('affect') / n,
+      bottom20Wellbeing: lifeSorted.slice(0, bottomCount).reduce((a, b) => a + b, 0) / bottomCount,
+      minLife: lifeSorted[0],
+      gini: gini(stocks),
+      top10Share: totalWealth > 0 ? stocks.slice(-topCount).reduce((a, b) => a + b, 0) / totalWealth : 0,
+      relativePoverty: med > 0 ? incomes.filter(v => v < med * .5).length / n : 0,
+      relativePovertyDefined: med > 0,
+      povertyBasis: mode === 'exchange' ? 'wealth' : 'disposableIncome',
+      medianIncome: mode === 'exchange' ? 0 : med,
+      medianWealth: median(stocks),
+      totalWealth, meanWealth: totalWealth / n,
+      meanIncome: sum('income') / n,
+      meanLeisure: sum('leisure') / n,
+      meanSocial: sum('social') / n,
+      output: flows.output || 0, consumption: flows.consumption || 0,
+      publicSpending: flows.publicSpending || 0,
+      cashTransfers: flows.cashTransfers || 0,
+      taxRevenue: flows.taxRevenue || 0,
+      stockFlowResidual: flows.stockFlowResidual || 0
+    };
+    const byIncome = [...agents].sort((a, b) => (mode === 'exchange' ? a.wealth - b.wealth : a.income - b.income) || a.id - b.id);
+    m.incomeQuintiles = Array.from({ length: 5 }, (_, q) => {
+      const group = byIncome.slice(Math.floor(q * n / 5), Math.floor((q + 1) * n / 5));
+      return { quintile: q + 1, meanLife: group.reduce((s, a) => s + a.life, 0) / group.length,
+        meanIncome: group.reduce((s, a) => s + a.income, 0) / group.length,
+        meanWealth: group.reduce((s, a) => s + a.wealth, 0) / group.length };
+    });
+    m.lower20Life = m.incomeQuintiles[0].meanLife;
+    m.totalLife = m.meanLife * n;
+    m.mean = m.meanLife; m.lower20 = m.lower20Life; m.top10 = m.top10Share; m.poverty = m.relativePoverty;
+    return m;
+  }
+  function simulate(input = {}, options = {}) {
+    const p = normalizeParams(input), random = rng(p.seed), n = p.n, need = 4;
+    const agents = Array.from({ length: n }, (_, id) => ({
+      id, skill: Math.exp(.25 * normal(random)),
+      wealth: Math.exp(p.initialInequality * normal(random)),
+      connectionOffset: (random() - .5) * .2,
+      income: 0, grossIncome: 0, consumption: 0, publicBenefit: 0,
+      referenceConsumption: need, life: 0, affect: 0, leisure: 0, social: 0
+    }));
+    const rawWealth = agents.reduce((s, a) => s + a.wealth, 0);
+    const rawSkills = agents.reduce((s, a) => s + a.skill, 0);
+    for (const a of agents) { a.wealth *= n * 100 / rawWealth; a.skill *= n / rawSkills; }
+    const skillTotal = agents.reduce((s, a) => s + a.skill, 0);
+    const history = [], keepHistory = options.recordHistory !== false;
+    let lastSnapshot;
+    function evaluate(t, flows) {
+      const stockBased = p.mode === 'exchange' || t === 0;
+      const comparisonValues = agents.map(a => stockBased ? a.wealth : a.income);
+      const med = median(comparisonValues);
+      for (const a of agents) {
+        // At t=0 there are no flows: initial resource availability is a stock proxy.
+        const effective = stockBased ? a.wealth / 25 : a.consumption + .8 * a.publicBenefit;
+        const material = clamp(Math.log1p(effective / need) / Math.log(4));
+        const security = clamp(1 - Math.exp(-(a.wealth + 6 * a.publicBenefit) / (need * 6)));
+        const leisure = p.mode === 'exchange' ? .5 : clamp((56 - p.hours) / 40);
+        const social = clamp((p.mode === 'exchange' ? .5 : p.connections) + a.connectionOffset + .15 * (leisure - .4));
+        const reference = stockBased ? a.wealth : a.income;
+        const comparison = .5 + .5 * Math.tanh(Math.log((reference + .01) / (med + .01)) / 2);
+        // Adaptation subtracts a small habituation term; deprivation is never made
+        // beneficial by adaptation. It does not assert universal full adaptation.
+        const adaptation = stockBased ? 0 : clamp(Math.log1p(Math.max(0, a.referenceConsumption / need - 1)) / Math.log(4));
+        const weighted = {
+          material: p.weights.material * material,
+          security: p.weights.security * security,
+          leisure: p.weights.leisure * leisure,
+          social: p.weights.social * social,
+          comparison: p.comparison * .15 * (comparison - .5),
+          adaptation: -p.adaptation * .10 * adaptation
+        };
+        a.life = 10 * clamp(Object.values(weighted).reduce((s, v) => s + v, 0));
+        a.affect = 10 * clamp(.15 * material + .15 * security + .30 * leisure + .40 * social + .4 * weighted.comparison + .5 * weighted.adaptation);
+        a.leisure = leisure; a.social = social;
+        a.components = { material, security, leisure, social, comparison, adaptation, weighted };
+      }
+      if (!keepHistory && t !== p.steps) return;
+      const snapshotAgents = agents.map(a => ({
+        id: a.id, skill: a.skill, wealth: a.wealth,
+        income: a.income, grossIncome: a.grossIncome, consumption: a.consumption,
+        publicBenefit: a.publicBenefit, referenceConsumption: a.referenceConsumption,
+        life: a.life, affect: a.affect, leisure: a.leisure, social: a.social,
+        components: { ...a.components, weighted: { ...a.components.weighted } }
+      }));
+      lastSnapshot = { t, agents: snapshotAgents, metrics: summarize(snapshotAgents, flows, p.mode) };
+      history.push(lastSnapshot);
+    }
+    evaluate(0, {});
+    for (let t = 1; t <= p.steps; t++) {
+      const oldTotal = agents.reduce((s, a) => s + a.wealth, 0);
+      const flows = { output: 0, consumption: 0, publicSpending: 0, cashTransfers: 0, taxRevenue: 0, stockFlowResidual: 0 };
+      if (p.mode === 'society') {
+        flows.output = 6 * (p.hours / 40) * skillTotal * Math.pow(1 + p.productivityGrowth, t - 1) * Math.pow(1 - p.incomeTax, p.elasticity);
+        const labor = flows.output * (1 - p.capitalShare), capital = flows.output * p.capitalShare;
+        for (const a of agents) {
+          a.grossIncome = labor * a.skill / skillTotal + capital * (oldTotal > 0 ? a.wealth / oldTotal : 1 / n);
+          const stockTax = p.wealthTax * a.wealth;
+          flows.taxRevenue += p.incomeTax * a.grossIncome + stockTax;
+          a.wealth -= stockTax;
+        }
+        flows.publicSpending = flows.taxRevenue * p.publicShare;
+        flows.cashTransfers = flows.taxRevenue - flows.publicSpending;
+        for (const a of agents) {
+          a.income = a.grossIncome * (1 - p.incomeTax) + flows.cashTransfers / n;
+          a.publicBenefit = flows.publicSpending / n;
+          const available = Math.max(0, a.wealth + a.income);
+          a.consumption = Math.min(available, need + .25 * Math.max(a.income - need, 0));
+          a.wealth = available - a.consumption;
+          flows.consumption += a.consumption;
+        }
+      }
+      // Exactly 3 draws for each trade, even when one person has zero stock.
+      for (let trade = 0; trade < 3 * n; trade++) {
+        const i = Math.floor(random() * n);
+        const candidate = Math.floor(random() * (n - 1));
+        const j = candidate >= i ? candidate + 1 : candidate;
+        const coin = random(), a = agents[i], b = agents[j];
+        const stake = p.risk * Math.min(a.wealth, b.wealth);
+        const pA = .5 + p.advantage * (a.wealth - b.wealth) / (a.wealth + b.wealth || 1) / 2;
+        const delta = coin < pA ? stake : -stake;
+        a.wealth += delta; b.wealth -= delta;
+      }
+      if (p.mode === 'exchange') {
+        const levyBase = agents.reduce((s, a) => s + a.wealth, 0);
+        flows.taxRevenue = p.wealthTax * levyBase;
+        flows.cashTransfers = flows.taxRevenue;
+        const equalCash = flows.cashTransfers / n;
+        for (const a of agents) a.wealth = (1 - p.wealthTax) * a.wealth + equalCash;
+      }
+      const newTotal = agents.reduce((s, a) => s + a.wealth, 0);
+      flows.stockFlowResidual = newTotal - oldTotal - flows.output + flows.consumption + flows.publicSpending;
+      evaluate(t, flows);
+      if (p.mode === 'society') for (const a of agents) {
+        a.referenceConsumption = .9 * a.referenceConsumption + .1 * Math.max(need, a.consumption + .8 * a.publicBenefit);
+      }
+    }
+    return { params: p, history, final: lastSnapshot };
+  }
+  const API = Object.freeze({ DEFAULTS, DEFAULT_WEIGHTS, normalizeParams, simulate, gini, summarize });
+  root.HappinessEngine = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script><script>// 28 primary-source records; includes shared-data reanalyses and outcomes of the same trial.
+// Conceptual references only: no fitted coefficients or claims that every study is implemented.
+globalThis.LAB_SOURCES = [
+  {
+    "id": "W01",
+    "group": "wealth",
+    "title": "Distributions of money in model markets of economy",
+    "authors": "Anirban Chakraborti",
+    "year": 2002,
+    "url": "https://doi.org/10.1142/S0129183102003905",
+    "design": "数理モデル・数値実験",
+    "sample": "総資産を保存する仮想的な市場",
+    "finding": "同じ総資産でも、共有・貯蓄・同額リスクなどの交換ルールによって長期の分布が変わる。同額をリスクにさらすモデルでは集中が生じる。",
+    "limitation": "生産、労働、消費、信用を含まないモデル内の結果であり、資本主義全体の実証的検証ではない。",
+    "use": "交換ルールを比較する発想の参考。画面の組み合わせは論文の完全再現ではない。"
+  },
+  {
+    "id": "W02",
+    "group": "wealth",
+    "title": "Kinetics of wealth and the Pareto law",
+    "authors": "Bruce M. Boghosian",
+    "year": 2014,
+    "url": "https://doi.org/10.1103/PhysRevE.89.042804",
+    "design": "数理モデル・解析・数値計算",
+    "sample": "ヤードセール型資産交換の連続分布",
+    "finding": "ランダムな交換を分布の運動方程式として記述し、資産課税と均等再分配を加えた場合に異なる定常分布が得られることを扱う。",
+    "limitation": "小取引極限や取引相手の無相関などの前提があり、現実社会の最適税率を推定していない。",
+    "use": "資産再分配の仕組みと税収・給付の会計を考える参考。スライダーは現実の所得税率ではない。"
+  },
+  {
+    "id": "W03",
+    "group": "wealth",
+    "title": "An H Theorem for Boltzmann’s Equation for the Yard-Sale Model of Asset Exchange: The Gini Coefficient as an H Functional",
+    "authors": "Bruce M. Boghosian, Merek Johnson & Jeremy A. Marcq",
+    "year": 2015,
+    "url": "https://doi.org/10.1007/s10955-015-1316-8",
+    "design": "数理モデル・定理",
+    "sample": "再分配を持たない所定の連続資産交換系",
+    "finding": "ジニ係数を用いた定理により、設定した交換系における長期の資産集中を示す。",
+    "limitation": "連続モデルの長期結果であり、有限人数の一つの乱数経路でジニ係数が毎取引上昇するとは限らない。",
+    "use": "モデルの長期傾向と一回の試行を区別する参考。現実の年数や社会の不可避な結末には換算しない。"
+  },
+  {
+    "id": "W04",
+    "group": "wealth",
+    "title": "Oligarchy as a phase transition: The effect of wealth-attained advantage in a Fokker–Planck description of asset exchange",
+    "authors": "Bruce M. Boghosian et al.",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/j.physa.2017.01.071",
+    "design": "数理モデル・数値研究",
+    "sample": "富による取引優位と再分配を含む連続モデル",
+    "finding": "富に伴う取引上の優位と再分配の強さの競合により、資産集中に関する相転移が起こる条件を示す。",
+    "limitation": "論文の連続モデルの臨界式を、異なる確率式を使う離散シミュレーターにそのまま適用できない。",
+    "use": "富裕側の取引優位を変更する発想の参考。画面の有界確率式は独自の簡略化である。"
+  },
+  {
+    "id": "W05",
+    "group": "wealth",
+    "title": "The Affine Wealth Model: An agent-based model of asset exchange that allows for negative-wealth agents and its empirical validation",
+    "authors": "Jie Li, Bruce M. Boghosian & Chengli Li",
+    "year": 2019,
+    "url": "https://doi.org/10.1016/j.physa.2018.10.042",
+    "design": "数理モデル・実測分布への当てはめ",
+    "sample": "米国Survey of Consumer Financesの27年分",
+    "finding": "負の純資産を扱える拡張を提案し、その定常分布を米国の家計資産データに当てはめた。",
+    "limitation": "分布への良好な当てはまりは、交換ルールが現実の因果機構であることや政策予測の精度を証明しない。",
+    "use": "参考資料。負の純資産・借入と実測データによる校正は、この画面の基本資産交換には含めていない。"
+  },
+  {
+    "id": "W06",
+    "group": "wealth",
+    "title": "Simulation of a generalized asset exchange model with economic growth and wealth distribution",
+    "authors": "Kang K. L. Liu et al.",
+    "year": 2021,
+    "url": "https://doi.org/10.1103/PhysRevE.104.014150",
+    "design": "エージェントモデル・数値実験",
+    "sample": "成長・交換・分配を組み合わせた仮想経済",
+    "finding": "成長分を資産のべき乗に比例して配るモデルで、配分の強さによって集中と移動性の振る舞いが変わる。",
+    "limitation": "成長率は外生的な設定であり、税率・労働時間・幸福が生産性を変える因果効果は推定していない。",
+    "use": "成長率と成長の配分を別々に変更する設計の参考。1期を実際の1年やGDPに対応させない。"
+  },
+  {
+    "id": "W07",
+    "group": "wealth",
+    "title": "Wealth inequality in agent-based economies: The dominant role of social protection over growth",
+    "authors": "Gastón Villafañe, Lautaro Giordano & María Fabiana Laguna",
+    "year": 2025,
+    "url": "https://doi.org/10.1016/j.physa.2025.131053",
+    "design": "エージェントモデル・数値実験",
+    "sample": "リスクの個人差を持つヤードセール型仮想経済",
+    "finding": "貧しい側を有利にする交換、成長の配分、リスクの個人差の組み合わせによって資産分布が変わる。",
+    "limitation": "題名の社会的保護はモデル内の交換確率で表現され、現実の全社会保障制度を比較したものではない。",
+    "use": "個人差と複数試行の必要性を考える参考資料。論文の個人別リスク分布を実装・校正したものではない。"
+  },
+  {
+    "id": "W08",
+    "group": "wealth",
+    "title": "Exploring the impact of multi-agent wealth exchange model on inequality reduction",
+    "authors": "Suchismita Banerjee",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.physa.2026.131553",
+    "design": "複数参加者の交換モデル・数値実験",
+    "sample": "資産をプールして分割する仮想的な交換系",
+    "finding": "特定の多者再配分ルールで、交換への参加人数によって資産分布と格差指標が変わる。",
+    "limitation": "ヤードセールそのものではなく、固有の分割ルールに条件づけられた結果であり、取引人数一般の効果ではない。",
+    "use": "交換ルールへの感度を考える参考資料。多者交換の完全再現や実証係数の利用はしていない。"
+  },
+  {
+    "id": "H01",
+    "group": "wellbeing",
+    "title": "High income improves evaluation of life but not emotional well-being",
+    "authors": "Daniel Kahneman & Angus Deaton",
+    "year": 2010,
+    "url": "https://doi.org/10.1073/pnas.1011492107",
+    "design": "観察研究",
+    "sample": "米国Gallup-Healthways調査の45万件超の回答",
+    "finding": "人生評価は対数所得とともに上昇し、当時の感情指標では世帯年収約7.5万ドル以上で頭打ちが見られた。",
+    "limitation": "当時の米国の二値感情指標による関連であり、H03が天井効果と個人差を再検討している。",
+    "use": "人生評価と日々の感情を区別する根拠。現在の日本に共通する幸福の所得上限としては使わない。"
+  },
+  {
+    "id": "H02",
+    "group": "wellbeing",
+    "title": "Experienced well-being rises with income, even above $75,000 per year",
+    "authors": "Matthew A. Killingsworth",
+    "year": 2021,
+    "url": "https://doi.org/10.1073/pnas.2016976118",
+    "design": "観察研究・経験サンプリング",
+    "sample": "米国就業成人33,391人、1,725,994件の日常測定",
+    "finding": "人生評価とその場の感情は、平均では対数所得と正に関連し、7.5万ドルでの頭打ちは確認されなかった。",
+    "limitation": "所得を無作為に変えた実験ではなく、米国就業者の観察結果を他の国や無限の所得まで外挿できない。",
+    "use": "生活資源への逓減的な反応曲線の参考。画面の係数はこの研究から推定していない。"
+  },
+  {
+    "id": "H03",
+    "group": "wellbeing",
+    "title": "Income and emotional well-being: A conflict resolved",
+    "authors": "Matthew A. Killingsworth, Daniel Kahneman & Barbara Mellers",
+    "year": 2023,
+    "url": "https://doi.org/10.1073/pnas.2208661120",
+    "design": "観察データの共同再解析",
+    "sample": "H02の経験サンプリングデータを再解析",
+    "finding": "所得との関連の頭打ちは幸福が低い集団に見られ、より幸福な集団では上昇関係が続いた。平均値だけでは異質性が見えない。",
+    "limitation": "H02と独立した新実験ではなく、所得の因果効果を識別したものでもない。",
+    "use": "平均と分布を併記する根拠。論文の集団を固定した人間タイプとして割り当てない。"
+  },
+  {
+    "id": "H04",
+    "group": "wellbeing",
+    "title": "The happiness–income paradox revisited",
+    "authors": "Richard A. Easterlin et al.",
+    "year": 2010,
+    "url": "https://doi.org/10.1073/pnas.1015962107",
+    "design": "国際時系列の観察研究",
+    "sample": "主要比較は先進17・移行11・途上9か国、別に中南米17か国",
+    "finding": "短期の景気変動と幸福は連動する一方、長期の成長率と幸福の変化には有意な関係が確認されないと報告した。",
+    "limitation": "集計データ、期間、尺度、統計手法に依存し、H05とは解釈が対立するため、普遍的なゼロ効果の証明ではない。",
+    "use": "成長・社会比較・適応の仮定を切り分ける参考。成長が幸福を必ず増減させる規則にはしない。"
+  },
+  {
+    "id": "H05",
+    "group": "wellbeing",
+    "title": "Economic Growth and Subjective Well-Being: Reassessing the Easterlin Paradox",
+    "authors": "Betsey Stevenson & Justin Wolfers",
+    "year": 2008,
+    "url": "https://www.brookings.edu/articles/economic-growth-and-subjective-well-being-reassessing-the-easterlin-paradox/",
+    "design": "国際比較・時系列の観察研究",
+    "sample": "複数の国際・国内調査データセット",
+    "finding": "国間の平均所得と幸福、国内の経済成長と幸福の上昇に正の関連を報告した。",
+    "limitation": "観察研究であり、H04とは期間や統計的解釈が異なるため、特定政策や制度の因果的な優劣は判定できない。",
+    "use": "成長と幸福をめぐる異なる結果を併記する参考資料。論争の一方だけを確定法則にしない。"
+  },
+  {
+    "id": "H06",
+    "group": "wellbeing",
+    "title": "Long-Run Effects of Lottery Wealth on Psychological Well-Being",
+    "authors": "Erik Lindqvist, Robert Östling & David Cesarini",
+    "year": 2020,
+    "url": "https://doi.org/10.1093/restud/rdaa006",
+    "design": "賞金割付の無作為性を利用した研究",
+    "sample": "スウェーデンの宝くじ参加者3,362人、当選後5–22年",
+    "finding": "大きな賞金による人生満足度の向上は長期に持続した。感情的な幸福と精神健康への効果は小さく、ゼロと区別できなかった。",
+    "limitation": "宝くじによる資産増の効果であり、全国的な増税・再分配の価格や労働市場への影響を推定したものではない。",
+    "use": "資産増への適応を常に完全としないための参考。人生評価と日々の感情の反応を分けて考える。"
+  },
+  {
+    "id": "H07",
+    "group": "wellbeing",
+    "title": "Social status and the relationship between income rank and well-being in 109 nations",
+    "authors": "Edika Quispe-Torreblanca, Jan-Emmanuel De Neve & Gordon D. A. Brown",
+    "year": 2026,
+    "url": "https://doi.org/10.1038/s41467-026-69729-x",
+    "design": "国際比較の観察研究",
+    "sample": "109か国、9万人超のGallup World Poll個票",
+    "finding": "80%の国で幸福と国内の所得順位との関連が相対的に強く、社会関係資本が高い国では順位との関連が弱かった。",
+    "limitation": "自己申告所得、交絡、逆因果の限界があり、論文自身が因果効果ではないと明記している。",
+    "use": "他人との比較の強さを変える発想の参考。所得順位の関連を資産順位へ移すことも仮定として扱う。"
+  },
+  {
+    "id": "H08",
+    "group": "wellbeing",
+    "title": "Social Capital vs. Financial Capital as Predictors of Future Subjective Well-being: A 22-Year Within-person Analysis",
+    "authors": "Mohsen Joshanloo",
+    "year": 2026,
+    "url": "https://doi.org/10.1007/s11205-025-03770-z",
+    "design": "縦断観察研究",
+    "sample": "オーストラリアの成人27,000人超、22年間",
+    "finding": "社会的つながりの変化は所得の変化よりも翌年の幸福の変化を強く予測し、幸福から将来のつながりへの関連も見られた。",
+    "limitation": "時間順序は因果識別ではなく、今回確認できたのは出版社公開の抄録と書誌情報である。",
+    "use": "関係性を所得に還元しない参考資料。報告された予測力の比を画面の重みに転用していない。"
+  },
+  {
+    "id": "H09",
+    "group": "wellbeing",
+    "title": "Buying time promotes happiness",
+    "authors": "Ashley V. Whillans et al.",
+    "year": 2017,
+    "url": "https://doi.org/10.1073/pnas.1706541114",
+    "design": "観察調査・フィールド実験",
+    "sample": "4か国の調査計6,271人と別の購入実験",
+    "finding": "時間節約サービスへの支出は人生満足度と関連し、実験では時間節約購入後の幸福が物品購入後より高かった。",
+    "limitation": "限定された購入と短期の感情の結果であり、労働時間短縮の長期的な社会全体の効果を直接示さない。",
+    "use": "所得と自由時間を分ける発想の参考。労働時間や生産性の係数は独自の仮定である。"
+  },
+  {
+    "id": "H10",
+    "group": "wellbeing",
+    "title": "Income and education show distinct links to health and happiness in daily life",
+    "authors": "David B. Newman, Amie M. Gordon & Wendy Berry Mendes",
+    "year": 2025,
+    "url": "https://doi.org/10.1038/s41562-025-02264-9",
+    "design": "観察研究・経験サンプリング",
+    "sample": "成人71,385人、うち29,567人が3週間の日常測定に参加",
+    "finding": "教育は健康指標、所得は幸福指標との関連が比較的一貫しており、個人と地域の社会経済状態の関連も異なった。",
+    "limitation": "非実験研究で、今回確認できたのは出版社公開抄録であり、健康と幸福を一つの因果式にまとめる根拠ではない。",
+    "use": "参考資料。所得・教育・健康を同じ変数に置き換えず、健康の予測を資産だけから行わない。"
+  },
+  {
+    "id": "P01",
+    "group": "policy",
+    "title": "Evaluation of the Finnish Basic Income Experiment / Suomen perustulokokeilun arviointi",
+    "authors": "Olli Kangas, Signe Jauhiainen, Miska Simanainen & Minna Ylikännö (eds.)",
+    "year": 2020,
+    "url": "https://tietotarjotin.fi/en/publication/116455/evaluation-of-the-finnish-basic-income-experiment",
+    "design": "無作為化実験・政府評価報告",
+    "sample": "フィンランドの失業給付受給者2,000人、月560ユーロ、2年間",
+    "finding": "登録データの評価対象年では就労日数が平均6日多く、調査回答者では生活の見通しや経済的安定などが良好だった。",
+    "limitation": "幸福調査の回答率は処置群31%・対照群20%で、制度変更もあり、全国民への恒久給付やその財源は実験していない。",
+    "use": "給付の安定性と手続き負担を考える参考資料。資産再分配をフィンランドの基本所得の再現とは呼ばない。"
+  },
+  {
+    "id": "P02",
+    "group": "policy",
+    "title": "The Short-term Impact of Unconditional Cash Transfers to the Poor: Experimental Evidence from Kenya",
+    "authors": "Johannes Haushofer & Jeremy Shapiro",
+    "year": 2016,
+    "url": "https://academic.oup.com/qje/article-abstract/131/4/1973/2468874",
+    "design": "無作為化実験",
+    "sample": "ケニア農村の貧困世帯への無条件現金給付",
+    "finding": "消費・資産と心理的幸福が改善し、心理的幸福の合成指標は0.26標準偏差上昇した。平均のコルチゾールへの効果は検出されなかった。",
+    "limitation": "極めて低所得の農村への外部財源による短期給付であり、その効果量を他国の0–10点尺度に直接変換できない。",
+    "use": "困窮や生活資源不足を考える参考。給付による固定の幸福加点や、日本の政策係数としては使わない。"
+  },
+  {
+    "id": "P03",
+    "group": "policy",
+    "title": "General Equilibrium Effects of Cash Transfers: Experimental Evidence From Kenya",
+    "authors": "Dennis Egger, Johannes Haushofer, Edward Miguel, Paul Niehaus & Michael Walker",
+    "year": 2022,
+    "url": "https://doi.org/10.3982/ECTA17945",
+    "design": "地域単位の大規模無作為化実験",
+    "sample": "ケニア653村、10,500超の貧困世帯への一時給付",
+    "finding": "非受給者や企業にも正の経済的波及があり、地域の乗数は約2.5と推定され、物価への影響は小さかった。",
+    "limitation": "地域外の財源を使った給付であり、国内増税で賄う全国政策とは異なり、経済乗数は幸福の乗数でもない。",
+    "use": "参考資料。需要・雇用・価格の一般均衡効果や2.5の乗数を、この資産交換モデルに搭載してはいない。"
+  },
+  {
+    "id": "P04",
+    "group": "policy",
+    "title": "The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States",
+    "authors": "Eva Vivalt et al.",
+    "year": 2026,
+    "url": "https://doi.org/10.1093/qje/qjag042",
+    "design": "無作為化実験・査読論文",
+    "sample": "米国2州、月1,000ドルの1,000人と月50ドルの2,000人、3年間",
+    "finding": "査読版では労働参加率が4.2ポイント、労働時間が週1–2時間減少した。主観的幸福の改善は初年度に見られたが持続しなかった。",
+    "limitation": "期限付き給付の対象集団の結果で、P05と同じ実験であり、全国財源・一般均衡を対象にしていない。",
+    "use": "給付・余暇・労働供給のトレードオフを考える参考資料。2026年8月公開の査読版で、効果量を画面に直結していない。"
+  },
+  {
+    "id": "P05",
+    "group": "policy",
+    "title": "Does Income Affect Health? Evidence from a Randomized Controlled Trial of a Guaranteed Income",
+    "authors": "Sarah Miller et al.",
+    "year": 2024,
+    "url": "https://www.nber.org/papers/w32711",
+    "design": "無作為化実験・ワーキングペーパー",
+    "sample": "P04と同じ米国RCT、21–40歳、2020–2023年の給付",
+    "finding": "2026年8月改訂版はストレスと食料不安の短期的改善を報告する一方、初年度以降の精神健康や身体健康・バイオマーカーの改善は確認しなかった。",
+    "limitation": "未査読のワーキングペーパーで、P04から独立した再現実験ではなく、効果の持続性も対象・期間に依存する。",
+    "use": "参考資料。所得、感情、健康を別の結果として扱い、同じRCTを二つの独立した実験として数えない。"
+  },
+  {
+    "id": "P06",
+    "group": "policy",
+    "title": "Work time reduction via a 4-day workweek finds improvements in workers’ well-being",
+    "authors": "Wen Fan, Juliet B. Schor, Orla Kelly & Guolin Gu",
+    "year": 2025,
+    "url": "https://doi.org/10.1038/s41562-025-02259-6",
+    "design": "非無作為化の介入・比較研究",
+    "sample": "6か国141組織の2,896人、12対照企業、6か月",
+    "finding": "賃金を保ち業務再編を伴う勤務時間短縮後に、燃え尽き、仕事満足度、心身の健康が改善した。",
+    "limitation": "自発的参加企業への非無作為化介入であり、時間短縮だけの効果や全産業の生産性を識別していない。",
+    "use": "賃金維持・生産性・自由時間の条件を分ける参考。週4日でも生産が必ず不変という法則にはしない。"
+  },
+  {
+    "id": "P07",
+    "group": "policy",
+    "title": "The impact of reduced worktime on sleep and perceived stress – a group randomized intervention study using diary data",
+    "authors": "Helena Schiller et al.",
+    "year": 2017,
+    "url": "https://doi.org/10.5271/sjweh.3610",
+    "design": "職場単位の無作為化実験",
+    "sample": "スウェーデン公共部門33職場580人、18か月",
+    "finding": "賃金を維持した25%の労働時間短縮で、睡眠・眠気・ストレスが改善し、勤務日の睡眠は23分増えた。効果量は小さかった。",
+    "limitation": "公共部門と賃金維持という条件があり、追加費用や生産性を全国一律に相殺する結果ではない。",
+    "use": "回復時間と過重労働を考える参考資料。睡眠の分数を人生満足度の固定点数に換算しない。"
+  },
+  {
+    "id": "P08",
+    "group": "policy",
+    "title": "Unemployment alters the set point for life satisfaction",
+    "authors": "Richard E. Lucas, Andrew E. Clark, Yannis Georgellis & Ed Diener",
+    "year": 2004,
+    "url": "https://doi.org/10.1111/j.0963-7214.2004.01501002.x",
+    "design": "縦断観察研究",
+    "sample": "ドイツの24,000人超、15年間",
+    "finding": "失業時に生活満足度が下がり、再雇用後にも平均として完全には以前の水準に戻らなかった。",
+    "limitation": "無作為化ではなく健康や地域経済などが絡み、望んだ余暇と非自発的な失業を同一視できない。",
+    "use": "参考資料。自由時間が多ければ必ず幸福が高いとせず、失業の経験と任意の短時間労働を分けて考える。"
+  },
+  {
+    "id": "P09",
+    "group": "policy",
+    "title": "Income inequality and happiness",
+    "authors": "Shigehiro Oishi, Selin Kesebir & Ed Diener",
+    "year": 2011,
+    "url": "https://doi.org/10.1177/0956797611417262",
+    "design": "観察研究",
+    "sample": "米国General Social Survey、1972–2008年",
+    "finding": "格差が小さい年に平均幸福が高い関連が低所得層で見られ、公平感と一般的信頼が統計上の媒介変数だった。",
+    "limitation": "統計上の媒介は因果機序の証明ではなく、国・時代・期待によって関係が変わり得る。",
+    "use": "公平感と格差の関係を考える参考資料。ジニ係数だけで信頼や幸福を決める確定係数は置かない。"
+  },
+  {
+    "id": "P10",
+    "group": "policy",
+    "title": "Progressive Taxation and the Subjective Well-Being of Nations",
+    "authors": "Shigehiro Oishi, Ulrich Schimmack & Ed Diener",
+    "year": 2012,
+    "url": "https://doi.org/10.1177/0956797611420882",
+    "design": "国際比較の観察研究",
+    "sample": "Gallup World Pollを用いた国レベルの比較",
+    "finding": "税の累進性と主観的幸福に正の関連があり、公共サービスへの満足度が統計上の媒介となった。",
+    "limitation": "制度・文化・統治能力などの交絡があり、税率を上げれば幸福が機械的に増すという因果結論ではない。",
+    "use": "税収・給付・公共サービスを区別する参考資料。税率の高さ自体に幸福ボーナスを与えない。"
+  }
+];
+</script><script>(function(){
+'use strict';
+const E=globalThis.HappinessEngine, $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colors=['var(--chart-1,#355fb5)','var(--chart-4,#d08472)','var(--chart-2,#4b8e88)','var(--chart-3,#c79a47)','var(--chart-5,#9771b9)'];
+const format=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
+const signed=(v,d=1)=>(v>0?'+':'')+format(v,d), pct=(v,d=0)=>format(v*100,d)+'%';
+let params={...E.DEFAULTS,weights:{...E.DEFAULT_WEIGHTS}},result,selected=41,at=120,timer=null,tab='lab',compareData=null,comparisonParams=null,job=0,debounce=null;
+const controls=[
+ ['wealthTax','資産の再分配率',0,.05,.001,v=>pct(v,1),'1期ごとに資産へ課税。年率ではありません。','both'],
+ ['incomeTax','所得への税率',0,.6,.01,v=>pct(v),'生産から得た所得に一律課税。','society'],
+ ['hours','週の労働時間',16,56,1,v=>v+'時間','短くすると余暇が増え、生産も減る仮定。','society'],
+ ['risk','取引に出す資産の割合',0,.4,.01,v=>pct(v),'少ない側の資産に掛ける比率。','both'],
+ ['initialInequality','最初の資産のばらつき',0,1.8,.05,v=>format(v,2),'0なら全員同額。合計資産は固定。','both'],
+ ['publicShare','税収のうち公共サービスへ',0,1,.05,v=>pct(v),'残りは全員へ均等給付。財源を共有。','society'],
+ ['capitalShare','生産のうち資本所得へ',0,.8,.05,v=>pct(v),'残りは労働の生産性に応じて分配。','society'],
+ ['productivityGrowth','1期ごとの生産性成長率',-.005,.01,.001,v=>pct(v,1),'外から与える仮定。政策から推定しません。','society'],
+ ['advantage','資産による取引の有利さ',0,.5,.05,v=>format(v,2),'0は公平。大きいほど資産家が勝ちやすい。','both'],
+ ['connections','人とのつながり',0,1,.05,v=>format(v,2),'外から与える生活条件。政策の自動効果なし。','society'],
+ ['comparison','周囲との比較の強さ',0,1,.05,v=>format(v,2),'相対所得が人生評価に与える仮定の強さ。','both'],
+ ['adaptation','豊かさへの慣れ',0,1,.05,v=>format(v,2),'生活水準への慣れを表す仮定。','society'],
+ ['elasticity','税による生産減の反応',0,1,.05,v=>format(v,2),'0は反応なし。因果的推定値ではありません。','society']
+];
+function buildControls(){controls.forEach(([key,label,min,max,step,fmt,hint,mode],i)=>{
+ const el=document.createElement('div');el.className='control';el.id='control-'+key;el.innerHTML=`<label for="p-${key}">${label}<output id="v-${key}">${fmt(params[key])}</output></label><input type="range" id="p-${key}" min="${min}" max="${max}" step="${step}" value="${params[key]}" aria-describedby="hint-${key}"><small id="hint-${key}">${hint}</small>`;
+ $(i<3?'main-controls':'extra-controls').append(el);
+ $('p-'+key).addEventListener('input',e=>{params[key]=+e.target.value;$('v-'+key).textContent=fmt(params[key]);schedule();});
+ });
+ for(const [key,label] of Object.entries({material:'物質的な充足',security:'生活の安心',leisure:'自由な時間',social:'人とのつながり'})){
+ const el=document.createElement('div');el.className='control';el.innerHTML=`<label for="w-${key}">${label}<output id="wv-${key}"></output></label><input id="w-${key}" type="range" min="0" max="100" step="5" value="${params.weights[key]*100}">`;$('weight-controls').append(el);
+ $('w-'+key).addEventListener('input',()=>{const raw={};for(const k of Object.keys(E.DEFAULT_WEIGHTS))raw[k]=+$('w-'+k).value;params.weights=E.normalizeParams({weights:raw}).weights;renderWeightLabels();schedule();});
+ }
+ $('person-select').innerHTML=Array.from({length:180},(_,id)=>`<option value="${id}">住民 ${String(id+1).padStart(3,'0')}</option>`).join('');
+ $('people').innerHTML=Array.from({length:180},(_,id)=>`<button class="person" data-person="${id}" aria-label="住民 ${id+1} を選ぶ"><span class="head"></span><span class="body"></span><span class="asset"></span></button>`).join('');
+ $('people').addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(b){selected=+b.dataset.person;render();}});
+}
+function renderWeightLabels(){let raw=0;for(const k of Object.keys(E.DEFAULT_WEIGHTS)){raw+=+$('w-'+k).value;$('wv-'+k).textContent=pct(params.weights[k]);}$('weight-note').textContent=raw===0?'すべて0の場合はバランス設定を使います。':'表示は正規化後の比率です。スライダーの値を合計で割って計算します。';}
+function syncControls(){for(const [key,,,,,fmt,,mode] of controls){$('p-'+key).value=params[key];$('v-'+key).textContent=fmt(params[key]);const disabled=mode==='society'&&params.mode==='exchange';$('p-'+key).disabled=disabled;$('control-'+key).classList.toggle('off',disabled);} $('compare-metric').querySelector('[value=lower20Life]').textContent=(params.mode==='exchange'?'資産':'所得')+'下位20%の幸福';$('mode').value=params.mode;$('exchange-presets').classList.toggle('hidden',params.mode!=='exchange');$('seed').value=params.seed;$('steps').value=params.steps;for(const k of Object.keys(E.DEFAULT_WEIGHTS))$('w-'+k).value=params.weights[k]*100;renderWeightLabels();}
+function invalidate(){compareData=null;comparisonParams=null;job++;$('compare-run').disabled=false;$('sensitivity-run').disabled=false;$('comparison-chart').innerHTML='<div class="empty">現在の条件で比較を実行してください。</div>';$('comparison-table').innerHTML='';$('comparison-note').textContent='';$('compare-status').textContent='条件を変更しました。比較を再実行できます。';$('sensitivity-chart').innerHTML='<div class="empty">現在の条件で感度分析を実行してください。</div>';$('sensitivity-status').textContent='';}
+function schedule(){stop();invalidate();$('global-status').textContent='条件を反映しています…';clearTimeout(debounce);debounce=setTimeout(()=>compute(),90);}
+function compute(){params=E.normalizeParams({...params,n:180});result=E.simulate(params);at=params.steps;syncControls();$('timeline').max=params.steps;$('timeline').value=at;render();}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('play').textContent='▶ 再生';$('play').setAttribute('aria-label','時間を再生');}
+function switchTab(id){tab=id;document.querySelectorAll('[role=tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===id));b.tabIndex=b.dataset.tab===id?0:-1;});document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);if(id!=='lab')stop();if(id==='individual')renderIndividual();if(id==='research')renderSources();if(id==='compare'&&compareData)renderComparison();if(id==='lab')render();}
+function svgStart(w,h,label){return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">`;}
+function lineChart(target,series,{min=0,max=10,label='推移',xLabel='期',height=200}={}){
+ const w=Math.max(280,$(target).clientWidth||420),h=height,L=38,R=12,T=18,B=31,pw=w-L-R,ph=h-T-B;
+ const all=series.flatMap(s=>s.values);if(max===null)max=Math.max(...all,1)*1.1;if(max<=min)max=min+1;const n=Math.max(...series.map(s=>s.values.length));
+ const x=i=>L+i/Math.max(1,n-1)*pw,y=v=>T+(max-v)/(max-min)*ph;let s=svgStart(w,h,label);
+ for(let i=0;i<=4;i++){const val=min+(max-min)*i/4,yy=y(val);s+=`<line class="grid" x1="${L}" x2="${w-R}" y1="${yy}" y2="${yy}"/><text x="${L-7}" y="${yy+4}" text-anchor="end">${format(val,max>20?0:1)}</text>`;}
+ for(const i of [0,Math.floor((n-1)/2),n-1])s+=`<text x="${x(i)}" y="${h-10}" text-anchor="middle">${i}${i===n-1?xLabel:''}</text>`;
+ series.forEach((a,j)=>{s+=`<path fill="none" stroke="${a.color||colors[j]}" stroke-width="2.3" stroke-linejoin="round" d="${a.values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"><title>${esc(a.label)}</title></path>`;});
+ if(at<n)s+=`<line x1="${x(at)}" x2="${x(at)}" y1="${T}" y2="${h-B}" stroke="var(--muted-foreground,#627382)" stroke-dasharray="3 5" opacity=".6"/>`;
+ s+='</svg>';$(target).innerHTML=s;
+}
+function lorenz(agents){const target='lorenz-chart',w=Math.max(280,$(target).clientWidth||340),h=200,L=35,R=15,T=16,B=30,pw=w-L-R,ph=h-T-B;
+ let s=svgStart(w,h,'資産のローレンツ曲線。横軸は人口累積比、縦軸は資産累積比');for(let i=0;i<=4;i++){const yy=T+ph-i*ph/4;s+=`<line class="grid" x1="${L}" x2="${w-R}" y1="${yy}" y2="${yy}"/><text x="${L-7}" y="${yy+4}" text-anchor="end">${i*25}</text>`;}
+ const sorted=agents.map(a=>a.wealth).sort((a,b)=>a-b),sum=sorted.reduce((a,b)=>a+b,0);let acc=0,path=`M${L},${T+ph}`;sorted.forEach((v,i)=>{acc+=v;path+=` L${L+(i+1)/sorted.length*pw},${T+ph-(sum?acc/sum:((i+1)/sorted.length))*ph}`;});
+ s+=`<path d="M${L},${T+ph}L${w-R},${T}" stroke="var(--muted-foreground,#627382)" stroke-dasharray="4 4" fill="none"/><path d="${path}" fill="none" stroke="${colors[2]}" stroke-width="2.5"/><text x="${L}" y="${h-8}">0%</text><text x="${L+pw/2}" y="${h-8}" text-anchor="middle">50%</text><text x="${w-R}" y="${h-8}" text-anchor="end">100%</text></svg>`;$(target).innerHTML=s;}
+function render(){if(!result)return;const snap=result.history[at],m=snap.metrics,initial=result.history[0].metrics;const lowest=params.mode==='exchange'?'資産':'所得';
+ $('kpis').innerHTML=[['平均の人生評価',format(m.meanLife),'/ 10',`日々の気分 ${format(m.meanAffect)}`],[`${lowest}下位20%の人生評価`,format(m.lower20Life),'/ 10',`最も低い人 ${format(m.minLife)}`],['資産のジニ係数',format(m.gini,2),'',`0は平等 / 初期 ${format(initial.gini,2)}`],['上位10%が持つ資産',pct(m.top10Share),'',`総資産 ${format(m.totalWealth,0)} 単位`]].map(([l,n,u,d])=>`<div class="kpi"><div class="label">${l}</div><strong>${n}</strong> <span class="hint">${u}</span><span class="delta quiet">${d}</span></div>`).join('');
+ const maxWealth=Math.max(...snap.agents.map(a=>a.wealth));snap.agents.forEach(a=>{const el=$('people').children[a.id];el.style.color=a.life<4?colors[1]:a.life<6?colors[3]:colors[2];el.style.setProperty('--wealth',(Math.log1p(a.wealth)/Math.log1p(maxWealth)*80)+'%');el.classList.toggle('selected',a.id===selected);el.setAttribute('aria-pressed',String(a.id===selected));el.tabIndex=a.id===selected?0:-1;const text=`住民 ${a.id+1}、資産 ${format(a.wealth)}、人生評価 ${format(a.life)}`;el.title=text;el.setAttribute('aria-label',text);});
+ $('period-badge').textContent=at+'期';$('timeline').value=at;$('time-label').textContent=at+' / '+params.steps+'期';$('person-card').innerHTML=personHTML(snap.agents[selected]);$('person-select').value=selected;
+ $('mode-note').textContent=params.mode==='exchange'?'取引のみ：生産・消費は0。税収をすべて現金で均等に戻します。幸福は資産からの仮想的な変換です。':'1期はモデル上の単位。実際の1年や1か月を意味しません。資源も仮想単位です。';
+ $('ledger').innerHTML=params.mode==='society'?`<span>この期の生産 ${format(m.output,0)}</span><span>家計消費 ${format(m.consumption,0)}</span><span>税収 ${format(m.taxRevenue,0)} = 給付 ${format(m.cashTransfers,0)} + 公共支出 ${format(m.publicSpending,0)}</span><span>収支誤差 ${Math.abs(m.stockFlowResidual).toExponential(1)}</span>`:`<span>総資産 ${format(m.totalWealth,0)} / 初期 ${format(initial.totalWealth,0)}</span><span>この期の再分配 ${format(m.cashTransfers,0)}</span><span>生産と消費なし / 収支誤差 ${Math.abs(m.stockFlowResidual).toExponential(1)}</span>`;
+ lineChart('happiness-chart',[{label:'社会の平均',values:result.history.map(s=>s.metrics.meanLife)},{label:lowest+'下位20%',values:result.history.map(s=>s.metrics.lower20Life)}]);lorenz(snap.agents);
+ $('happiness-chart').nextElementSibling.children[1].innerHTML=`<i class="dot" style="background:${colors[1]}"></i>${lowest}下位20%の平均`;
+ $('global-status').textContent=`seed ${params.seed} / ${params.steps}期の計算済み / 表示 ${at}期${at===0?'（開始時は資産による仮想評価）':''}`;
+ if(tab==='individual')renderIndividual();
+}
+function personHTML(a){return `<div class="person-number">追跡中のひとり</div><h3>住民 ${String(a.id+1).padStart(3,'0')}</h3><dl><dt>人生評価</dt><dd>${format(a.life)} / 10</dd><dt>日々の気分</dt><dd>${format(a.affect)} / 10</dd><dt>資産</dt><dd>${format(a.wealth)}</dd><dt>手取り / 期</dt><dd>${params.mode==='exchange'?'—':format(a.income)}</dd><dt>消費 / 期</dt><dd>${params.mode==='exchange'?'—':format(a.consumption)}</dd></dl><div class="components">${Object.entries({material:'物質的な充足',security:'生活の安心',leisure:'自由時間',social:'つながり'}).map(([k,l])=>`<div class="minirow"><span>${l}</span><span>${pct(a.components[k])}</span></div><div class="bar-track"><div class="bar-fill" style="width:${a.components[k]*100}%"></div></div>`).join('')}</div><p class="hint" style="margin-top:12px">数字は仮想資源と計算上の幸福です。</p><button class="linkbutton" data-goto="individual">この人の履歴を見る</button>`;}
+function renderIndividual(){if(!result)return;const points=result.history.map(s=>s.agents[selected]),a=points[at];$('person-select').value=selected;lineChart('individual-money',[{label:'資産',values:points.map(a=>a.wealth),color:colors[2]},{label:'手取り',values:points.map(a=>a.income),color:colors[3]}],{max:null,label:'住民の資産と手取りの履歴'});lineChart('individual-happiness',[{label:'人生評価',values:points.map(a=>a.life)},{label:'日々の気分',values:points.map(a=>a.affect),color:colors[2]}],{label:'人生評価と日々の気分の履歴'});
+ $('individual-detail').innerHTML=`<div class="section-head"><div><h3>住民 ${String(selected+1).padStart(3,'0')} / ${at}期の暮らし</h3><p class="hint">生産性係数 ${format(a.skill,2)}。乱数の種を変えると人物の特性も変わります。</p></div><span class="pill">人生評価 ${format(a.life)} / 10</span></div><div class="legend"><span><i class="dot" style="background:${colors[2]}"></i>資産 / 日々の気分</span><span><i class="dot" style="background:${colors[3]}"></i>手取り</span><span><i class="dot" style="background:${colors[0]}"></i>人生評価</span></div><p style="margin-top:12px;font-size:13px">人生評価の内訳：${Object.entries({material:'物質',security:'安心',leisure:'時間',social:'つながり',comparison:'比較',adaptation:'慣れ'}).map(([k,l])=>`${l} ${signed(a.components.weighted[k]*10,2)}`).join(' / ')}。合計を0〜10に収めています。</p><p class="hint" style="margin-top:8px">0期は所得がないため資産を代用。1期目への変化は、評価に使う変数の切り替えも含みます。線の変化をそのまま現実の政策効果とは解釈できません。</p>`;
+}
+function policySpecs(){return params.mode==='exchange'?[
+ {name:'現在の設定',change:{}}, {name:'再分配なし',change:{wealthTax:0}}, {name:'資産の0.5%を再分配',change:{wealthTax:.005}}, {name:'資産の1%を再分配',change:{wealthTax:.01}}, {name:'資産の3%を再分配',change:{wealthTax:.03}}
+]:[{name:'現在の設定',change:{}},{name:'資産税を1pt追加',change:{wealthTax:Math.min(1,params.wealthTax+.01)}},{name:'所得税を10pt追加',change:{incomeTax:Math.min(.95,params.incomeTax+.1)}},{name:'税収をすべて均等給付へ',change:{publicShare:0}},{name:'労働を週32時間へ',change:{hours:32}}];}
+const tick=()=>new Promise(r=>setTimeout(r,0));
+async function compareRun(){clearTimeout(debounce);compute();stop();const id=++job,base=structuredClone(params),specs=policySpecs();$('compare-run').disabled=true;compareData=null;const output=[];
+ try{for(let k=0;k<specs.length;k++){const spec=specs[k],runs=[];for(let s=0;s<12;s++){if(id!==job)return;$('compare-status').textContent=`計算中 ${k*12+s+1} / 60：${spec.name}`;await tick();const p={...base,...spec.change,seed:(base.seed+s*7919)>>>0};runs.push(E.simulate(p,{recordHistory:false}).final.metrics);}output.push({...spec,runs});}
+ if(id!==job)return;compareData=output;comparisonParams=base;$('compare-status').textContent=`${base.steps}期後 / 5条件 × 12回 / 共通の乱数の種を使用`;renderComparison();
+ }catch(e){$('compare-status').textContent='比較に失敗しました：'+e.message;}finally{if(id===job)$('compare-run').disabled=false;}}
+const metricLabels={meanLife:'平均の人生評価',lower20Life:'所得下位20%の人生評価',minLife:'最も低い人生評価',gini:'資産ジニ係数',output:'1期の生産量'};
+function stats(runs,key){const a=runs.map(r=>r[key]);return {mean:a.reduce((a,b)=>a+b,0)/a.length,min:Math.min(...a),max:Math.max(...a)};}
+function renderComparison(){if(!compareData)return;const key=$('compare-metric').value;const vals=compareData.map(p=>stats(p.runs,key));const max=key==='gini'?1:key==='output'?Math.max(...vals.map(v=>v.max))*1.1:10;const w=Math.max(300,$('comparison-chart').clientWidth||680),h=265,L=w<480?126:180,R=28,T=20,pw=w-L-R,x=v=>L+v/(max||1)*pw;
+ let svg=svgStart(w,h,(key==='lower20Life'&&comparisonParams.mode==='exchange'?'資産下位20%の人生評価':metricLabels[key])+'、政策別の平均と最小最大');for(let t=0;t<=4;t++){const v=max*t/4;svg+=`<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="14" y2="225"/><text x="${x(v)}" y="247" text-anchor="middle">${format(v,key==='output'?0:1)}</text>`;}
+ compareData.forEach((p,i)=>{const v=vals[i],y=T+i*43+15;svg+=`<text x="${L-10}" y="${y+4}" text-anchor="end" style="font-size:${w<480?10:12}px">${esc(p.name)}</text><line x1="${x(v.min)}" x2="${x(v.max)}" y1="${y}" y2="${y}" stroke="${colors[i]}" stroke-width="4"/><circle cx="${x(v.mean)}" cy="${y}" r="5" fill="${colors[i]}"><title>${format(v.mean,2)}（${format(v.min,2)}〜${format(v.max,2)}）</title></circle>`;});$('comparison-chart').innerHTML=svg+'</svg>';
+ const q=comparisonParams.mode==='exchange'?'資産':'所得';$('comparison-table').innerHTML=`<table><thead><tr><th>ルール</th><th>幸福の平均</th><th>${q}下位20%</th><th>ジニ係数</th><th>生産 / 期</th></tr></thead><tbody>${compareData.map(p=>`<tr><td>${p.name}</td>${['meanLife','lower20Life','gini','output'].map(k=>{const v=stats(p.runs,k),b=stats(compareData[0].runs,k);return `<td>${format(v.mean,k==='output'?0:k==='gini'?3:2)}<small>基準との差 ${signed(v.mean-b.mean,k==='output'?0:2)}</small></td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
+ $('comparison-note').textContent='「最も低い幸福」と「'+q+'下位層の幸福」は異なります。指標を切り替えながら比較してください。差はこの式・期間・条件での結果です。現在の設定と同じ政策になる案は、結果も一致します。';
+}
+async function sensitivity(){clearTimeout(debounce);compute();stop();const id=++job,base=structuredClone(params);$('sensitivity-run').disabled=true;let specs=params.mode==='exchange'?[['comparison','相対比較',0,1],['risk','取引リスク',.05,.3],['advantage','資産の有利さ',0,.4],['initialInequality','初期のばらつき',0,1.5],['wealthTax','資産再分配',0,.03]]:[['comparison','相対比較',0,1],['adaptation','慣れ',0,1],['elasticity','税による生産減',0,1],['connections','つながり',.2,.8],['capitalShare','資本所得の割合',.1,.6],['productivityGrowth','生産性成長率',0,.006]];
+ try{const baseline=E.simulate(base,{recordHistory:false}).final.metrics.meanLife,rows=[];for(let i=0;i<specs.length;i++){if(id!==job)return;const [key,label,lo,hi]=specs[i];$('sensitivity-status').textContent=`計算中 ${i+1} / ${specs.length}`;await tick();const low=E.simulate({...base,[key]:lo},{recordHistory:false}).final.metrics.meanLife-baseline,high=E.simulate({...base,[key]:hi},{recordHistory:false}).final.metrics.meanLife-baseline;rows.push({label:label+' '+lo+' / '+hi,low,high});}
+ if(id!==job)return;renderSensitivity(rows);$('sensitivity-status').textContent=`現在の平均 ${format(baseline,2)} からの差 / seed ${base.seed} / ${base.steps}期後。1項目ずつ変更し、相互作用は測っていません。`;
+ }catch(e){$('sensitivity-status').textContent='感度分析に失敗しました：'+e.message;}finally{if(id===job)$('sensitivity-run').disabled=false;}}
+function renderSensitivity(rows){const w=Math.max(300,$('sensitivity-chart').clientWidth-32||620),h=rows.length*43+48,L=w<480?140:200,R=20,pw=w-L-R,extent=Math.max(.1,...rows.flatMap(r=>[Math.abs(r.low),Math.abs(r.high)]))*1.15,x=v=>L+(v/extent+1)/2*pw;
+ let svg=svgStart(w,h,'前提を変えた場合の平均幸福の変化');for(const v of [-extent,0,extent])svg+=`<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="6" y2="${h-30}"/><text x="${x(v)}" y="${h-8}" text-anchor="middle">${signed(v,1)}</text>`;
+ rows.forEach((r,i)=>{const y=i*43+25;svg+=`<text x="${L-12}" y="${y+4}" text-anchor="end" style="font-size:11px">${r.label}</text><line x1="${x(r.low)}" x2="${x(r.high)}" y1="${y}" y2="${y}" stroke="var(--border,#d8e0e7)" stroke-width="5"/><circle cx="${x(r.low)}" cy="${y}" r="5" fill="${colors[1]}"><title>低い設定 ${signed(r.low,2)}</title></circle><circle cx="${x(r.high)}" cy="${y}" r="5" fill="${colors[0]}"><title>高い設定 ${signed(r.high,2)}</title></circle>`;});$('sensitivity-chart').innerHTML=svg+`</svg><p class="hint"><i class="dot" style="background:${colors[1]}"></i>低い設定 / <i class="dot" style="background:${colors[0]}"></i>高い設定。項目名の後ろに実際の設定値。横軸は人生評価の点差。点に触れると値を表示。</p>`;
+ $('sensitivity-chart').querySelector('svg').style.height=h+'px';
+}
+function renderSources(){const q=$('source-search').value.toLowerCase().trim(),filter=$('source-filter').value,sources=globalThis.LAB_SOURCES||[],list=sources.filter(s=>(filter==='all'||s.group===filter)&&(!q||Object.values(s).join(' ').toLowerCase().includes(q)));$('source-count').textContent=`${list.length} / ${sources.length}資料を表示。同一実験の別成果・再解析を含み、独立した研究件数ではありません。`;
+ $('source-list').innerHTML=list.length?list.map(s=>`<article class="source"><div class="source-meta"><span>${esc(s.id)}</span><span>${esc(s.year)}</span><span>${esc(s.design)}</span><span>${esc(s.authors)}</span></div><h3><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></h3><p class="hint">${esc(s.sample)}</p><p>${esc(s.finding)}</p><p class="limitation">限界：${esc(s.limitation)}</p><p class="application">この画面との関係：${esc(s.use)}</p></article>`).join(''):'<div class="empty">一致する資料がありません。別の言葉で検索してください。</div>';
+}
+function exportJSON(){clearTimeout(debounce);const previousAt=at;compute();at=Math.min(previousAt,params.steps);render();const data={schema:'happiness-lab/v1',modelVersion:'1.0',createdAt:new Date().toISOString(),params,displayedPeriod:at,metrics:result.history[at].metrics,comparison:compareData,limitations:'Hypothetical, uncalibrated model; not a forecast or estimated causal policy effect.',sources:(globalThis.LAB_SOURCES||[]).map(s=>({id:s.id,url:s.url}))};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='happiness-lab-seed-'+params.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);$('global-status').textContent='実験のJSONファイルを保存しました。設定を読み込むと再計算できます。';}
+function setWeights(w){params.weights={...w};syncControls();schedule();}
+function init(){buildControls();syncControls();document.addEventListener('click',e=>{const go=e.target.closest('[data-goto]');if(go)switchTab(go.dataset.goto);});document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));$('mode').addEventListener('change',e=>{params.mode=e.target.value;syncControls();schedule();});$('seed').addEventListener('change',e=>{params.seed=Math.max(1,Math.min(999999,Math.trunc(+e.target.value)||42));schedule();});$('steps').addEventListener('change',e=>{params.steps=+e.target.value;schedule();});$('reset').addEventListener('click',()=>{params={...E.DEFAULTS,weights:{...E.DEFAULT_WEIGHTS}};selected=41;syncControls();schedule();});$('timeline').addEventListener('input',e=>{stop();at=+e.target.value;render();});$('play').addEventListener('click',()=>{if(timer){stop();return;}if(at>=params.steps)at=0;$('play').textContent='Ⅱ 停止';$('play').setAttribute('aria-label','時間を停止');timer=setInterval(()=>{at=Math.min(at+1,params.steps);render();if(at===params.steps)stop();},140);});$('person-select').addEventListener('change',e=>{selected=+e.target.value;renderIndividual();});$('compare-run').addEventListener('click',compareRun);$('compare-metric').addEventListener('change',renderComparison);$('sensitivity-run').addEventListener('click',sensitivity);$('weight-default').addEventListener('click',()=>setWeights(E.DEFAULT_WEIGHTS));$('weight-freedom').addEventListener('click',()=>setWeights({material:.2,security:.15,leisure:.45,social:.2}));$('weight-security').addEventListener('click',()=>setWeights({material:.3,security:.4,leisure:.1,social:.2}));$('source-search').addEventListener('input',renderSources);$('source-filter').addEventListener('change',renderSources);$('export').addEventListener('click',exportJSON);$('import').addEventListener('click',()=>$('import-file').click());$('import-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('5MB以下のJSONを選んでください');const data=JSON.parse(await f.text());if(data.schema!=='happiness-lab/v1'||!data.params)throw Error('この実験室で保存したJSONを選んでください');const p=E.normalizeParams({...data.params,n:180});for(const [key,,min,max] of controls)p[key]=Math.max(min,Math.min(max,p[key]));p.seed=Math.max(1,Math.min(999999,p.seed));p.steps=[60,120,300].includes(p.steps)?p.steps:120;params=p;syncControls();schedule();}catch(err){$('global-status').textContent='読み込めませんでした：'+err.message;}e.target.value='';});
+ let resize;new ResizeObserver(()=>{clearTimeout(resize);resize=setTimeout(()=>{if(tab==='lab')render();if(tab==='individual')renderIndividual();if(tab==='compare'&&compareData)renderComparison();},120);}).observe(document.querySelector('.app'));
+ document.querySelector('.tabs').addEventListener('keydown',e=>{const keys=['ArrowLeft','ArrowRight','Home','End'];if(!keys.includes(e.key))return;const tabs=[...document.querySelectorAll('[data-tab]')];let i=tabs.findIndex(b=>b.dataset.tab===tab);i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;e.preventDefault();switchTab(tabs[i].dataset.tab);tabs[i].focus();});
+ $('people').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;const columns=getComputedStyle($('people')).gridTemplateColumns.split(' ').length;selected=Math.max(0,Math.min(179,selected+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key])));e.preventDefault();render();$('people').children[selected].focus();});
+ const exchangePreset=tax=>{params={...params,mode:'exchange',risk:.2,initialInequality:0,advantage:0,wealthTax:tax,steps:300};syncControls();schedule();};
+ $('fair-experiment').addEventListener('click',()=>exchangePreset(0));$('redistributed-experiment').addEventListener('click',()=>exchangePreset(.01));
+ compute();renderSources();switchTab('lab');
+ globalThis.LAB_APP={getState:()=>({params:structuredClone(params),at,selected,tab,comparisonReady:!!compareData}),getResult:()=>result};
+}
+init();
+})();
+</script></body></html>
