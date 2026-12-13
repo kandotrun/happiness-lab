@@ -103,7 +103,18 @@ test('JSON export preserves selected period and roundtrips settings and final re
  await expect(page.locator('#time-label')).toHaveText('30 / 120期');
  await page.getByRole('button',{name:'初期設定に戻す'}).click();await expect.poll(()=>page.evaluate(()=>window.LAB_APP.getResult().params.wealthTax)).toBe(.01);
  await page.locator('#import-file').setInputFiles(file);await expect.poll(()=>page.evaluate(()=>window.LAB_APP.getResult().params.wealthTax)).toBe(.027);
+ await expect(page.locator('#time-label')).toHaveText('30 / 120期');
+ await expect(page.locator('#timeline')).toHaveValue('30');
  expect(await metric(page,'gini')).toBe(original);
+});
+
+test('import can restore period zero and falls back to the final period for older or invalid data',async({page})=>{
+ for(const [displayedPeriod,steps,expected] of [[0,60,0],[undefined,120,120],[301,300,300],[1.5,60,60]]){
+  const data={schema:'happiness-lab/v1',params:{steps},displayedPeriod};
+  await page.locator('#import-file').setInputFiles({name:'period.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+  await expect(page.locator('#time-label')).toHaveText(expected+' / '+steps+'期');
+  await expect(page.locator('#timeline')).toHaveValue(String(expected));
+ }
 });
 
 test('invalid import is rejected without replacing the current simulation',async({page})=>{
