@@ -95,3 +95,10 @@ test('lower20Life follows income rank rather than happiness rank', () => {
   assert.equal(m.lower20, 9.5);
   assert.equal(m.incomeQuintiles[0].meanLife, 9.5);
 });
+
+test('Gini stays finite and scale invariant when weighted totals overflow', () => {
+  const max = Number.MAX_VALUE;
+  near(E.gini([max, max]), 0);
+  near(E.gini([0, max]), .5);
+  near(E.gini([max / 4, max / 2, max]), E.gini([1, 2, 4]));
+});
