@@ -68,9 +68,11 @@
   }
   function gini(values) {
     const sorted = Array.from(values, v => Math.max(0, finite(v, 0))).sort((a, b) => a - b);
+    const scale = sorted[sorted.length - 1];
+    if (!scale) return 0;
+    // Changing units leaves Gini unchanged and keeps weighted sums finite.
     let total = 0, weighted = 0;
-    sorted.forEach((v, i) => { total += v; weighted += (i + 1) * v; });
-    if (!sorted.length || total === 0) return 0;
+    sorted.forEach((v, i) => { const share = v / scale; total += share; weighted += (i + 1) * share; });
     return clamp(2 * weighted / (sorted.length * total) - (sorted.length + 1) / sorted.length);
   }
   function median(values) {
