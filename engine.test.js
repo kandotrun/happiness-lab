@@ -2,7 +2,10 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const E = require('./engine.js');
-const near = (a, b, tolerance = 1e-8) => assert.ok(Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b)), `${a} != ${b}`);
+const near = (a, b, tolerance = 1e-8) => {
+  assert.ok(Number.isFinite(a) && Number.isFinite(b), `Expected finite values, got ${a} and ${b}`);
+  assert.ok(Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b)), `${a} != ${b}`);
+};
 
 test('Gini matches known values including equal and zero resources', () => {
   assert.equal(E.gini([1, 1, 1, 1]), 0);
