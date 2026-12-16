@@ -105,3 +105,13 @@ test('Gini stays finite and scale invariant when weighted totals overflow', () =
   near(E.gini([0, max]), .5);
   near(E.gini([max / 4, max / 2, max]), E.gini([1, 2, 4]));
 });
+
+test('relative poverty excludes the half-median boundary and uses the selected resource', () => {
+  const agents = [4, 5, 10, 12, 20].map((income, id) => ({
+    id, income, wealth: 100, life: 5, affect: 5, leisure: .5, social: .5,
+  }));
+  const society = E.summarize(agents);
+  assert.equal(society.medianIncome, 10);
+  assert.equal(society.relativePoverty, 1 / 5);
+  assert.equal(E.summarize(agents, {}, 'exchange').relativePoverty, 0);
+});
