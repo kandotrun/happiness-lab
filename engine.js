@@ -29,7 +29,11 @@
     connections: .5, adaptation: .3, comparison: .4, elasticity: .25
   });
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const finite = (v, fallback) => Number.isFinite(Number(v)) ? Number(v) : fallback;
+  const finite = (v, fallback) => {
+    if (v === null || v === undefined || typeof v === 'boolean' || (typeof v === 'string' && !v.trim())) return fallback;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  };
   function normalizeParams(input = {}) {
     input = input && typeof input === 'object' ? input : {};
     const p = { ...DEFAULTS };
@@ -115,7 +119,8 @@
     };
     const byIncome = [...agents].sort((a, b) => (mode === 'exchange' ? a.wealth - b.wealth : a.income - b.income) || a.id - b.id);
     m.incomeQuintiles = Array.from({ length: 5 }, (_, q) => {
-      const group = byIncome.slice(Math.floor(q * n / 5), Math.floor((q + 1) * n / 5));
+      const slice = byIncome.slice(Math.floor(q * n / 5), Math.floor((q + 1) * n / 5));
+      const group = slice.length ? slice : [byIncome[Math.min(n - 1, Math.floor(q * n / 5))]];
       return { quintile: q + 1, meanLife: group.reduce((s, a) => s + a.life, 0) / group.length,
         meanIncome: group.reduce((s, a) => s + a.income, 0) / group.length,
         meanWealth: group.reduce((s, a) => s + a.wealth, 0) / group.length };

@@ -115,3 +115,33 @@ test('relative poverty excludes the half-median boundary and uses the selected r
   assert.equal(society.relativePoverty, 1 / 5);
   assert.equal(E.summarize(agents, {}, 'exchange').relativePoverty, 0);
 });
+
+test('normalizeParams falls back to defaults for null, blank string, and boolean inputs', () => {
+  const p = E.normalizeParams({
+    hours: '', steps: '   ', wealthTax: null, incomeTax: false, n: true,
+    weights: { material: '', security: null, leisure: false, social: '0.25' },
+  });
+  assert.equal(p.hours, E.DEFAULTS.hours);
+  assert.equal(p.steps, E.DEFAULTS.steps);
+  assert.equal(p.wealthTax, E.DEFAULTS.wealthTax);
+  assert.equal(p.incomeTax, E.DEFAULTS.incomeTax);
+  assert.equal(p.n, E.DEFAULTS.n);
+  near(p.weights.material, E.DEFAULT_WEIGHTS.material);
+  near(p.weights.security, E.DEFAULT_WEIGHTS.security);
+  near(p.weights.leisure, E.DEFAULT_WEIGHTS.leisure);
+  near(p.weights.social, E.DEFAULT_WEIGHTS.social);
+});
+
+test('summarize keeps quintiles and lower20Life finite for fewer than five agents', () => {
+  for (const count of [1, 2, 3, 4]) {
+    const agents = Array.from({ length: count }, (_, id) => ({
+      id, wealth: (id + 1) * 10, income: (id + 1) * 5, life: id + 2, affect: 5, leisure: .5, social: .5,
+    }));
+    const m = E.summarize(agents);
+    assert.ok(Number.isFinite(m.lower20Life), `lower20Life for n=${count}`);
+    assert.equal(m.lower20Life, 2);
+    for (const q of m.incomeQuintiles) {
+      assert.ok(Number.isFinite(q.meanLife) && Number.isFinite(q.meanIncome) && Number.isFinite(q.meanWealth));
+    }
+  }
+});
