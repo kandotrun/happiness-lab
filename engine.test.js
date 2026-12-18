@@ -155,3 +155,10 @@ test('large finite incomes preserve the median and relative poverty cutoff', () 
   assert.equal(result.relativePoverty, 0.25);
   near(result.meanIncome, 7.5e307);
 });
+
+test('averaging three maximum finite incomes stays finite', () => {
+  const agents = [0, 1, 2].map(id => ({
+    id, income: Number.MAX_VALUE, wealth: 1, life: 5, affect: 5, leisure: 1, social: 1
+  }));
+  assert.equal(E.summarize(agents).meanIncome, Number.MAX_VALUE);
+});
