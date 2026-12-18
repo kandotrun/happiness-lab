@@ -82,7 +82,9 @@
   function median(values) {
     if (!values.length) return 0;
     const a = [...values].sort((x, y) => x - y), mid = a.length >> 1;
-    return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2;
+    if (a.length % 2) return a[mid];
+    const total = a[mid - 1] + a[mid];
+    return Number.isFinite(total) ? total / 2 : a[mid - 1] / 2 + a[mid] / 2;
   }
   function summarize(agents, flows = {}, mode = 'society') {
     const n = agents.length;
@@ -95,6 +97,12 @@
     const bottomCount = Math.max(1, Math.ceil(n * .2));
     const topCount = Math.max(1, Math.ceil(n * .1));
     const sum = key => agents.reduce((s, a) => s + a[key], 0);
+    function meanIncomeOf(group) {
+      const total = group.reduce((s, a) => s + a.income, 0);
+      if (Number.isFinite(total)) return total / group.length;
+      const scale = group.reduce((max, a) => Math.max(max, Math.abs(a.income)), 0);
+      return group.reduce((s, a) => s + a.income / scale, 0) / group.length * scale;
+    }
     const m = {
       meanLife: sum('life') / n,
       meanAffect: sum('affect') / n,
@@ -108,7 +116,7 @@
       medianIncome: mode === 'exchange' ? 0 : med,
       medianWealth: median(stocks),
       totalWealth, meanWealth: totalWealth / n,
-      meanIncome: sum('income') / n,
+      meanIncome: meanIncomeOf(agents),
       meanLeisure: sum('leisure') / n,
       meanSocial: sum('social') / n,
       output: flows.output || 0, consumption: flows.consumption || 0,
@@ -122,7 +130,7 @@
       const slice = byIncome.slice(Math.floor(q * n / 5), Math.floor((q + 1) * n / 5));
       const group = slice.length ? slice : [byIncome[Math.min(n - 1, Math.floor(q * n / 5))]];
       return { quintile: q + 1, meanLife: group.reduce((s, a) => s + a.life, 0) / group.length,
-        meanIncome: group.reduce((s, a) => s + a.income, 0) / group.length,
+        meanIncome: meanIncomeOf(group),
         meanWealth: group.reduce((s, a) => s + a.wealth, 0) / group.length };
     });
     m.lower20Life = m.incomeQuintiles[0].meanLife;

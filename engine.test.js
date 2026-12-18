@@ -145,3 +145,20 @@ test('summarize keeps quintiles and lower20Life finite for fewer than five agent
     }
   }
 });
+
+test('large finite incomes preserve the median and relative poverty cutoff', () => {
+  const agents = [1, 1e308, 1e308, 1e308].map((income, id) => ({
+    id, income, wealth: 1, life: 5, affect: 5, leisure: 1, social: 1
+  }));
+  const result = E.summarize(agents);
+  assert.equal(result.medianIncome, 1e308);
+  assert.equal(result.relativePoverty, 0.25);
+  near(result.meanIncome, 7.5e307);
+});
+
+test('averaging three maximum finite incomes stays finite', () => {
+  const agents = [0, 1, 2].map(id => ({
+    id, income: Number.MAX_VALUE, wealth: 1, life: 5, affect: 5, leisure: 1, social: 1
+  }));
+  assert.equal(E.summarize(agents).meanIncome, Number.MAX_VALUE);
+});
