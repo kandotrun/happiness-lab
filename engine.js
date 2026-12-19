@@ -103,13 +103,16 @@
       const scale = group.reduce((max, a) => Math.max(max, Math.abs(a.income)), 0);
       return group.reduce((s, a) => s + a.income / scale, 0) / group.length * scale;
     }
+    // Only rescale when the sum overflows, preserving ordinary simulation results.
+    const divisor = totalWealth === Infinity ? stocks[n - 1] : 1;
+    const shareTotal = divisor === 1 ? totalWealth : stocks.reduce((s, v) => s + v / divisor, 0);
     const m = {
       meanLife: sum('life') / n,
       meanAffect: sum('affect') / n,
       bottom20Wellbeing: lifeSorted.slice(0, bottomCount).reduce((a, b) => a + b, 0) / bottomCount,
       minLife: lifeSorted[0],
       gini: gini(stocks),
-      top10Share: totalWealth > 0 ? stocks.slice(-topCount).reduce((a, b) => a + b, 0) / totalWealth : 0,
+      top10Share: shareTotal > 0 ? stocks.slice(-topCount).reduce((a, b) => a + b / divisor, 0) / shareTotal : 0,
       relativePoverty: med > 0 ? incomes.filter(v => v < med * .5).length / n : 0,
       relativePovertyDefined: med > 0,
       povertyBasis: mode === 'exchange' ? 'wealth' : 'disposableIncome',
