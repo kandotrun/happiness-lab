@@ -162,3 +162,12 @@ test('averaging three maximum finite incomes stays finite', () => {
   }));
   assert.equal(E.summarize(agents).meanIncome, Number.MAX_VALUE);
 });
+
+test('top wealth share is independent of units even when the sum overflows', () => {
+  const agents = Array.from({ length: 20 }, (_, id) => ({
+    id, income: 1, wealth: Number.MAX_VALUE, life: 1, leisure: 1, social: 1, affect: 1
+  }));
+  near(E.summarize(agents).top10Share, .1);
+  agents[0].wealth = 0;
+  near(E.summarize(agents).top10Share, 2 / 19);
+});
