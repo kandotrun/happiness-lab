@@ -118,9 +118,15 @@ test('import can restore period zero and falls back to the final period for olde
 });
 
 test('invalid import is rejected without replacing the current simulation',async({page})=>{
+ await range(page,'p-wealthTax',.027);await expect.poll(()=>page.evaluate(()=>window.LAB_APP.getResult().params.wealthTax)).toBe(.027);
  const before=await metric(page,'gini');
- await page.locator('#import-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"schema":"other/v1","params":{"wealthTax":1}}')});
- await expect(page.locator('#global-status')).toContainText('読み込めませんでした');expect(await metric(page,'gini')).toBe(before);
+ for(const raw of ['{"schema":"other/v1","params":{"wealthTax":1}}','null','[]','{"schema":"happiness-lab/v1","params":[]}','{"schema":"happiness-lab/v1","params":"invalid"}']){
+  await page.locator('#import-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(raw)});
+  await expect(page.locator('#global-status')).toContainText('読み込めませんでした：この実験室で保存したJSONを選んでください');
+  await page.waitForTimeout(150);
+  expect(await page.evaluate(()=>window.LAB_APP.getResult().params.wealthTax)).toBe(.027);
+  expect(await metric(page,'gini')).toBe(before);
+ }
 });
 
 for(const width of [1280,728,390]){
