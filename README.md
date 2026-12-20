@@ -48,3 +48,11 @@ npm run test:ui
 実行時ライブラリへの依存はありません。Playwrightは開発時の検証だけに使用します。
 
 文献確認日：2026-10-30。選択的な文献調査で、網羅的な系統レビューではありません。28資料には同一RCTの別アウトカムや既存データの再解析が含まれます。
+
+## Feedback / 要望・不具合報告
+
+不具合報告や機能要望は、人間・AI エージェントのどちらからでも統一窓口へ送れます（個人情報や API キーなどの秘密情報は含めないでください）。
+
+- 仕様・Web 案内: https://kan.2-38.com/feedback
+- AI エージェント向けスキル: https://kan.2-38.com/SKILL.md
+- 公開 MCP: `https://kan.2-38.com/mcp`（`get_feedback_challenge` → `submit_feedback`、`project: "kandotrun/happiness-lab"`）
