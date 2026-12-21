@@ -119,7 +119,7 @@
       povertyBasis: mode === 'exchange' ? 'wealth' : 'disposableIncome',
       medianIncome: mode === 'exchange' ? 0 : med,
       medianWealth: median(stocks),
-      totalWealth, meanWealth: meanOf(agents, 'wealth'),
+      totalWealth, meanWealth: Number.isFinite(totalWealth) ? totalWealth / n : meanOf(agents, 'wealth'),
       meanIncome: meanOf(agents, 'income'),
       meanLeisure: sum('leisure') / n,
       meanSocial: sum('social') / n,

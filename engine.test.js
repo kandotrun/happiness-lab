@@ -181,4 +181,11 @@ test('mean wealth and quintile mean wealth stay finite when wealth sums overflow
   near(m.meanWealth, Number.MAX_VALUE * 0.75);
   near(m.incomeQuintiles[0].meanWealth, Number.MAX_VALUE);
   near(m.incomeQuintiles[4].meanWealth, Number.MAX_VALUE / 2);
+
+  // Finite wealth totals preserve exact totalWealth / n arithmetic.
+  const finiteAgents = [1e16, 1, 1].map((wealth, id) => ({
+    id, income: 1, wealth, life: 5, affect: 5, leisure: 0.5, social: 0.5
+  }));
+  const finiteSummary = E.summarize(finiteAgents);
+  assert.equal(finiteSummary.meanWealth, finiteSummary.totalWealth / finiteAgents.length);
 });
