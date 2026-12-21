@@ -97,11 +97,12 @@
     const bottomCount = Math.max(1, Math.ceil(n * .2));
     const topCount = Math.max(1, Math.ceil(n * .1));
     const sum = key => agents.reduce((s, a) => s + a[key], 0);
-    function meanIncomeOf(group) {
-      const total = group.reduce((s, a) => s + a.income, 0);
+    function meanOf(group, key) {
+      const total = group.reduce((s, a) => s + a[key], 0);
       if (Number.isFinite(total)) return total / group.length;
-      const scale = group.reduce((max, a) => Math.max(max, Math.abs(a.income)), 0);
-      return group.reduce((s, a) => s + a.income / scale, 0) / group.length * scale;
+      const scale = group.reduce((max, a) => Math.max(max, Math.abs(a[key])), 0);
+      if (!Number.isFinite(scale) || scale === 0) return total / group.length;
+      return group.reduce((s, a) => s + a[key] / scale, 0) / group.length * scale;
     }
     // Only rescale when the sum overflows, preserving ordinary simulation results.
     const divisor = totalWealth === Infinity ? stocks[n - 1] : 1;
@@ -118,8 +119,8 @@
       povertyBasis: mode === 'exchange' ? 'wealth' : 'disposableIncome',
       medianIncome: mode === 'exchange' ? 0 : med,
       medianWealth: median(stocks),
-      totalWealth, meanWealth: totalWealth / n,
-      meanIncome: meanIncomeOf(agents),
+      totalWealth, meanWealth: Number.isFinite(totalWealth) ? totalWealth / n : meanOf(agents, 'wealth'),
+      meanIncome: meanOf(agents, 'income'),
       meanLeisure: sum('leisure') / n,
       meanSocial: sum('social') / n,
       output: flows.output || 0, consumption: flows.consumption || 0,
@@ -133,8 +134,8 @@
       const slice = byIncome.slice(Math.floor(q * n / 5), Math.floor((q + 1) * n / 5));
       const group = slice.length ? slice : [byIncome[Math.min(n - 1, Math.floor(q * n / 5))]];
       return { quintile: q + 1, meanLife: group.reduce((s, a) => s + a.life, 0) / group.length,
-        meanIncome: meanIncomeOf(group),
-        meanWealth: group.reduce((s, a) => s + a.wealth, 0) / group.length };
+        meanIncome: meanOf(group, 'income'),
+        meanWealth: meanOf(group, 'wealth') };
     });
     m.lower20Life = m.incomeQuintiles[0].meanLife;
     m.totalLife = m.meanLife * n;

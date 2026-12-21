@@ -171,3 +171,21 @@ test('top wealth share is independent of units even when the sum overflows', () 
   agents[0].wealth = 0;
   near(E.summarize(agents).top10Share, 2 / 19);
 });
+
+test('mean wealth and quintile mean wealth stay finite when wealth sums overflow', () => {
+  const agents = Array.from({ length: 10 }, (_, id) => ({
+    id, income: id + 1, wealth: id < 5 ? Number.MAX_VALUE : Number.MAX_VALUE / 2,
+    life: 5, affect: 5, leisure: 0.5, social: 0.5
+  }));
+  const m = E.summarize(agents);
+  near(m.meanWealth, Number.MAX_VALUE * 0.75);
+  near(m.incomeQuintiles[0].meanWealth, Number.MAX_VALUE);
+  near(m.incomeQuintiles[4].meanWealth, Number.MAX_VALUE / 2);
+
+  // Finite wealth totals preserve exact totalWealth / n arithmetic.
+  const finiteAgents = [1e16, 1, 1].map((wealth, id) => ({
+    id, income: 1, wealth, life: 5, affect: 5, leisure: 0.5, social: 0.5
+  }));
+  const finiteSummary = E.summarize(finiteAgents);
+  assert.equal(finiteSummary.meanWealth, finiteSummary.totalWealth / finiteAgents.length);
+});
