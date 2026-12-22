@@ -157,3 +157,21 @@ test('exchange example presets show concentration and redistribution under the s
  await expect.poll(()=>page.evaluate(()=>window.LAB_APP.getResult().params.wealthTax)).toBe(.01);
  expect(await metric(page,'gini')).toBeLessThan(concentration);expect(await metric(page,'totalWealth')).toBeCloseTo(18000,7);
 });
+
+test('comparison and sensitivity jobs finish independently without disabling buttons or resetting timeline period',async({page})=>{
+ await range(page,'timeline',30);
+ await expect(page.locator('#time-label')).toHaveText('30 / 120期');
+ await tab(page,'政策を比べる');
+ await page.getByRole('button',{name:'5つの政策を12回ずつ比較する'}).click();
+ await tab(page,'仮定を揺らす');
+ await page.getByRole('button',{name:'感度分析を実行'}).click();
+ await expect(page.locator('#sensitivity-status')).toContainText('相互作用は測っていません');
+ await expect(page.locator('#sensitivity-run')).toBeEnabled();
+ await tab(page,'政策を比べる');
+ await expect(page.locator('#compare-status')).toContainText('5条件 × 12回');
+ await expect(page.locator('#compare-run')).toBeEnabled();
+ await expect(page.locator('#comparison-table tbody tr')).toHaveCount(5);
+ await tab(page,'社会を動かす');
+ await expect(page.locator('#time-label')).toHaveText('30 / 120期');
+ await expect(page.locator('#timeline')).toHaveValue('30');
+});
